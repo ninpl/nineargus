@@ -1,103 +1,226 @@
-# 数据与历史
+# Datos e historial
 
-本页说明设置页**数据与历史**分组的设置项：刷新间隔、隐藏时释放内存、字节与速率单位，以及历史记录的内容、保留上限、精度与保存位置。
+Esta página explica los intervalos de muestreo, las unidades y la configuración del historial.
 
-本分组的设置项如下：
-
-| 设置项 | 取值 | 作用 |
+| Ajuste | Valores | Función |
 | --- | --- | --- |
-| 刷新频率 | 每 0.5、1（默认）、2 或 5 秒 | 前台的采样间隔 |
-| 最小化时的刷新间隔 | 每 0.5、1、2、5（默认）、10 或 30 秒 | 窗口最小化后的采样间隔 |
-| 隐藏时释放内存 | 1、10（默认）或 30 分钟后，或从不 | 窗口隐藏较久后释放界面缓存并归还未使用的内存 |
-| 字节单位 | 传统风格（默认）、二进制 IEC、十进制 SI | 以字节计的数值采用的单位 |
-| 网络速率单位 | 字节每秒（默认）、比特每秒 | 网络速率的单位 |
-| 记录历史 | 开启（默认）、关闭 | 记录资源占用的历史 |
-| 记录内容 | 各类读数分别开关，默认全部开启 | 历史记录包含的读数与进程 |
-| 保留上限 | 时间默认 30 天，空间默认 2 GB | 历史记录保留的时长与空间 |
-| 较早记录的精度 | 保留全部 5 秒记录，或 7 天（默认）、30 天后合并 | 较早的记录是否合并为每分钟一帧 |
-| 保存位置 | 默认 `%LOCALAPPDATA%\dev.argus.taskmanager\history` | 历史记录保存的文件夹 |
+| Frecuencia de actualización | 0,5, 1 (predeterminada), 2 o 5 s | Muestreo en primer plano |
+| Intervalo al minimizar | 0,5, 1, 2, 5 (predeterminado), 10 o 30 s | Muestreo con ventana minimizada |
+| Liberar memoria al ocultar | 1, 10 (predeterminado), 30 min o nunca | Liberar cachés y memoria no usada |
+| Unidad de bytes | Tradicional, IEC binaria o SI decimal | Unidades de memoria y almacenamiento |
+| Unidad de red | Bytes/s (predeterminada) o bits/s | Unidad de velocidad de red |
+| Registrar historial | Activado (predeterminado) o desactivado | Guardar lecturas de recursos |
+| Qué registrar | Lecturas individuales; todas activadas al inicio | Datos y procesos incluidos |
+| Límites de conservación | 30 días y 2 GB por defecto | Antigüedad y espacio máximos |
+| Detalle de registros antiguos | Conservar; combinar desde 7 o 30 días | Reducir la precisión antigua |
+| Ubicación | `%LOCALAPPDATA%\dev.argus.taskmanager\history` | Carpeta del historial |
 
-## 刷新间隔
+## Intervalos de actualización
 
-**刷新频率**的间隔越短，读数更新越频繁，采样开销也越高。状态栏的刷新控件可切换间隔或暂停界面刷新；暂停期间，历史与规则每 5 秒采样一次。
+Hay intervalos para el primer plano, la ventana minimizada y los monitores.
 
-**最小化时的刷新间隔**用于窗口最小化后。窗口最小化时界面停止绘制，只保留采样。间隔越长后台开销越低，但规则对新启动程序的生效最多延后一个间隔；长于 5 秒时，历史记录也随之变稀。
+### Ventana y muestreo
 
-桌面监控或任务栏监控显示期间按**刷新频率**采样，**最小化时的刷新间隔**不生效。其中任一开启、且此项与**刷新频率**不同时，下拉框变淡（仍可选择，监控关闭后生效），说明下方展开一行，注明开启的监控与实际的采样间隔。
+Una **Frecuencia de actualización** más corta refresca los datos más a menudo y aumenta el coste de muestreo.
 
-### 缩短间隔时的确认
+El control de la barra de estado cambia el intervalo o pausa el refresco visual.
 
-最小化时与后台常驻时的刷新间隔改为短于 5 秒时，Argus 先弹出确认，说明将以该间隔在后台采样全部进程与硬件数据，CPU 占用与耗电随之增加，使用电池时更为明显。取消则保持原来的间隔。
+Durante la pausa, el historial y las reglas siguen muestreando cada 5 segundos.
 
-后台常驻时的刷新间隔位于[组件页](../resident-mode.md#组件页)，规则相同。首次启动引导不提供这两项。
+**Intervalo al minimizar** se aplica mientras la ventana está minimizada.
 
-### 间隔放宽的提示
+La interfaz deja de dibujarse; el muestreo continúa. Un intervalo mayor reduce el trabajo en segundo plano.
 
-窗口从最小化或托盘回到前台时，如果这段时间的刷新间隔比前台的**刷新频率**长，右下角会提示一次刷新间隔的变化，例如“最小化期间，刷新间隔由 1 秒放宽至 5 秒”。
+Las reglas pueden tardar hasta un intervalo en aplicarse a programas nuevos.
 
-提示中的**调整间隔**打开对应的设置项：最小化时的间隔在本页，后台常驻时的间隔在组件页。**不再提醒**只关闭这一种提示，最小化与后台常驻的提示分别设置。
+Con intervalos mayores de 5 segundos, las muestras del historial también se espacian.
 
-以下情况不提示：
+### Monitores activos
 
-- 窗口只离开片刻，还不到一个前台刷新周期。
-- 回到前台时正显示首次启动引导、更新对话框或确认框。
-- 更新后首次显示窗口，此时显示新版本的更新内容。
+Mientras se muestra el monitor de escritorio o el de la barra de tareas, se usa **Frecuencia de actualización**.
 
-## 隐藏时释放内存
+En ese caso, **Intervalo al minimizar** no se aplica.
 
-窗口最小化或隐藏到托盘时先释放渲染器缓存并收缩已解码图标；达到所选时长后，Argus 进一步释放图表图像、剩余解码图标、组件预览与闲置托盘浮层，并将未使用的内存归还 Windows。选**从不**则保留这部分缓存。采样、历史记录和规则照常运行，再次显示窗口时重绘图表。
+Si alguno de los monitores está activo y los intervalos difieren, el selector se atenúa, pero se puede cambiar.
 
-## 字节与速率单位
+El nuevo intervalo se aplica al cerrar el monitor. Una nota indica el monitor activo y el muestreo efectivo.
 
-**字节单位**决定内存、存储容量与传输速率等以字节计的数值采用的单位，整个应用统一切换：
+### Confirmación al reducir el intervalo
 
-- **传统风格**：1 MB = 1024 KB，与 Windows 的写法一致。
-- **二进制 IEC**：1 MiB = 1024 KiB。
-- **十进制 SI**：1 MB = 1000 KB，与硬盘标称容量一致；字节速率乘以 8 即为比特速率。
+Si el intervalo minimizado o el de segundo plano baja de 5 segundos, NineArgus pide confirmación.
 
-十进制下，按 1024 计的数值显示为十进制的实际值，例如 16 GiB 内存显示为 17.2 GB，保留上限的 2 GB 显示为 2.1 GB；扇区与簇的大小显示为字节数，例如 4096 B。比特速率始终按 1000 进位。
+La nota explica que se muestrearán todos los procesos y dispositivos con mayor frecuencia.
 
-**网络速率单位**可选字节每秒（MB/s，与磁盘一致）或比特每秒（Mbps，与网卡的链路速度、宽带套餐一致），整个应用统一切换。性能页的网络视图总是同时显示两种。
+El consumo de CPU y batería aumentará, sobre todo al usar batería. Cancelar conserva el valor anterior.
 
-## 历史记录的内容
+El intervalo de segundo plano está en la [página de componentes](../resident-mode.md#组件页) y sigue la misma regla.
 
-**记录历史**开启时，每 5 秒记录处理器、内存、磁盘、网络、显卡与电池读数，以及当时占用最高的进程。后台采样间隔长于 5 秒时，按该间隔记录。关闭记录后，**记录内容**收起；已有数据仍按保留上限删除、按较早记录的精度合并，因此保留上限、精度与保存位置照常显示。历史的查看见[历史页](../README.md#历史)。
+La configuración inicial no incluye ninguno de estos dos intervalos.
 
-**记录内容**中，系统总量始终记录。以下读数可分别关闭：处理器附加读数、传感器、内存细分、系统计数、每块磁盘、每个网络适配器、每块显卡、电池细分，以及进程的磁盘、网络与显存读数。
+### Aviso al volver a un intervalo más rápido
 
-需要特权服务的项目标出盾牌，服务可用后开始记录。每帧记录的进程可选约 20 个（默认）、约 40 个或全部活跃进程。卡片底部给出按当前选择连续运行一天的估计大小。
+Al restaurar la ventana, se muestra un aviso si el muestreo en segundo plano fue más lento.
 
-## 保留上限与精度
+El aviso aparece una vez e indica los intervalos anterior y actual.
 
-**保留上限**分为两项：
+**Ajustar intervalo** abre la opción correspondiente. **No volver a avisar** desactiva solo ese aviso.
 
-- **时间**：7、14、30（默认）、90、180 天、1 年或不限。
-- **空间**：256 MB、512 MB、1 GB、2 GB（默认）、5 GB、10 GB 或不限。
+Los avisos de minimización y de segundo plano se controlan por separado.
 
-两项都设置时，先达到的上限生效；超出时按日期从早到晚删除，当天的记录始终保留。缩小上限前先确认。两项都不限时历史会持续增长，卡片以红字提示。
+No se muestra el aviso si:
+
+- La ventana estuvo fuera de primer plano menos de un ciclo de actualización.
+- Se muestra la configuración inicial, un diálogo de actualización o un cuadro de confirmación.
+- Tras actualizar, se muestran las novedades de la versión.
+
+<a id="刷新间隔"></a>
+
+## Liberar memoria al ocultar
+
+Al minimizar u ocultar la ventana en la bandeja, NineArgus libera cachés del renderizador y reduce los iconos decodificados.
+
+Tras el plazo elegido, libera también imágenes de gráficas, iconos, vistas previas y ventanas emergentes inactivas.
+
+Windows recibe de vuelta la memoria no utilizada. **Nunca** conserva esas cachés.
+
+El muestreo, el historial y las reglas continúan funcionando. Al volver a mostrar la ventana, se vuelven a dibujar las gráficas.
+
+<a id="隐藏时释放内存"></a>
+
+## Unidades de bytes y velocidades
+
+**Unidad de bytes** cambia las unidades de memoria, capacidad y velocidades expresadas en bytes en toda la aplicación.
+
+### Unidades de bytes
+
+- **Tradicional**: 1 MB = 1024 KB, como en la notación de Windows.
+- **IEC binaria**: 1 MiB = 1024 KiB.
+- **SI decimal**: 1 MB = 1000 KB, como en la capacidad indicada para discos.
+
+En unidades decimales, las cantidades calculadas en base 1024 se convierten a su valor real.
+
+Por ejemplo, 16 GiB se muestran como 17,2 GB y el límite de 2 GB como 2,1 GB.
+
+El tamaño de sectores y clústeres se muestra en bytes, por ejemplo, 4096 B.
+
+Las velocidades en bits siempre avanzan en múltiplos de 1000.
+
+### Unidades de red
+
+**Unidad de velocidad de red** permite elegir bytes/s —igual que el disco— o bits/s.
+
+Los bits/s corresponden a la velocidad del enlace de red y al ancho de banda contratado.
+
+La vista de red de la página de rendimiento siempre muestra ambas unidades.
+
+## Datos del historial
+
+Con **Registrar historial** activo, se guardan lecturas cada 5 segundos.
+
+### Lecturas y frecuencia
+
+Se incluyen CPU, memoria, discos, red, GPU, batería y los procesos con mayor uso.
+
+Si el muestreo en segundo plano supera 5 segundos, se registra con ese intervalo.
+
+### Opciones de registro
+
+Al desactivar el historial, **Qué registrar** se oculta.
+
+Los registros existentes siguen sujetos a los límites y al nivel de detalle elegidos.
+
+Las lecturas totales del sistema siempre se guardan.
+
+Se pueden desactivar por separado las lecturas extra de CPU, sensores, memoria detallada y contadores del sistema.
+
+También se pueden desactivar los datos individuales de cada disco, adaptador de red, GPU y batería.
+
+Las lecturas de disco, red y memoria de vídeo por proceso son opcionales.
+
+Las opciones que requieren el servicio privilegiado muestran un escudo.
+
+Empiezan a guardarse cuando el servicio está disponible.
+
+### Cantidad de procesos
+
+Por fotograma se pueden registrar unos 20 procesos —predeterminado—, unos 40 o todos los activos.
+
+La tarjeta muestra el espacio estimado para un día de registro con las opciones actuales.
+
+Consulte la descripción de la [página Historial](../README.md#历史).
+
+## Límites de conservación y precisión
+
+Se pueden limitar tanto la antigüedad como el espacio usado por el historial.
+
+### Límites de conservación
+
+- **Tiempo**: 7, 14, 30 (predeterminado), 90 o 180 días, un año o sin límite.
+- **Espacio**: 256 MB, 512 MB, 1, 2 (predeterminado), 5 o 10 GB, o sin límite.
+
+Si ambos tienen límite, se aplica el que se alcance primero.
+
+Se eliminan primero los registros más antiguos; siempre se conserva el día actual.
+
+Reducir un límite requiere confirmación. Si ambos carecen de límite, el historial seguirá creciendo y la tarjeta lo indicará en rojo.
 
 > [!CAUTION]
-> 较早的记录合并后，无法恢复 5 秒明细。
+> Tras combinar registros antiguos, no se pueden recuperar las muestras de 5 segundos.
 
-**较早记录的精度**可选保留全部 5 秒记录，或在 7 天、30 天后合并为每分钟一帧。合并后保留每分钟的平均值、最高值与占用最高的进程，约为原大小的四分之一，记录全部活跃进程时约为五分之二。改为更早合并前先确认。
+### Detalle de registros antiguos
 
-## 保存位置
+**Detalle de registros antiguos** permite conservar todas las muestras o combinarlas cada minuto.
 
-历史记录默认保存在 `%LOCALAPPDATA%\dev.argus.taskmanager\history`，设置页显示实际保存路径。**打开**在文件资源管理器中打开该文件夹。
+La combinación comienza a los 7 o 30 días, según la opción seleccionada.
 
-单击**更改**，可直接使用空文件夹或带有 `.argus-history` 标记的文件夹。所选文件夹已有其他内容时，使用其中的 `Argus History` 子文件夹；同名子文件夹已有内容且缺少标记时，需另选位置。
+Cada minuto conserva el promedio, el máximo y los procesos con más uso.
 
-以管理员身份运行时，所选文件夹还须允许当前账户以普通权限写入：保存位置在两种权限之间共用，以普通权限启动后同样写入这里。Program Files 下等仅管理员可写的文件夹因此不可选。
+El resultado ocupa aproximadamente una cuarta parte; si se guardan todos los procesos, ocupa cerca de dos quintas partes.
 
-更改时可选择是否一并移动现有记录与进程观察，不移动则在新位置重新开始记录。移动遵循以下规则：
+Combinar registros más recientes requiere confirmación.
 
-- 新旧位置不能互相包含。
-- 移动期间暂停记录，同一日期的记录须完整迁入。
-- 目标目录已有同日记录或同名观察时，保留原位置。
-- 目标副本就绪且新设置保存成功后，才清理原文件。原位置中无法删除的文件保留为副本，完成提示给出文件数量与所在位置，可手动删除。
+## Ubicación de almacenamiento
 
-使用其他位置时，**恢复默认**移回默认文件夹。
+El historial se guarda en `%LOCALAPPDATA%\dev.argus.taskmanager\history` por defecto.
 
-历史记录持续无法写入保存位置时（如拒绝访问、磁盘已满），右下角提示历史记录未能保存，单击**更改保存位置**转到本项；本项同时注明原因，恢复写入后消失。
+### Elegir una carpeta
 
-**已保存的历史**显示历史记录占用的空间、最早的一条记录，以及系统读数、进程与观察记录各占的空间。**清除**会在确认后删除全部历史记录。
+La página de ajustes muestra la ruta activa. **Abrir** la muestra en el Explorador de archivos.
+
+**Cambiar** permite elegir una carpeta vacía o una marcada con `.argus-history`.
+
+Si contiene otros archivos, NineArgus usa una subcarpeta `Argus History`.
+
+Si esa subcarpeta ya contiene archivos y no tiene la marca, se debe elegir otra ubicación.
+
+Al ejecutar NineArgus como administrador, la cuenta actual también debe poder escribir con permisos estándar.
+
+La ubicación se comparte entre ambos niveles de permisos.
+
+No se admiten carpetas de `Program Files` que solo pueda modificar un administrador.
+
+### Trasladar el historial
+
+Al cambiar la ubicación, se puede trasladar el historial y las observaciones existentes.
+
+Si no se trasladan, el registro empieza de nuevo en la ubicación nueva.
+
+El traslado sigue estas reglas:
+
+- Las carpetas nueva y anterior no pueden contenerse entre sí.
+- El registro se pausa y cada fecha debe copiarse completa.
+- Si ya existe el mismo día o una observación homónima, se conserva en la ubicación anterior.
+- Se borran los originales solo cuando la copia está lista y los ajustes se guardaron.
+- Los archivos que no se puedan borrar se conservan; el aviso indica cuántos son y dónde están.
+
+Al usar otra ubicación, **Restaurar valores predeterminados** vuelve a la carpeta original.
+
+### Problemas de escritura
+
+Si no se puede escribir —por permisos o falta de espacio—, aparece un aviso con **Cambiar ubicación**.
+
+La página explica el motivo y retira el aviso cuando se reanuda el registro.
+
+**Historial guardado** muestra el espacio usado, el registro más antiguo y el tamaño de datos del sistema, procesos y observaciones.
+
+**Borrar** elimina todos los registros tras pedir confirmación.
