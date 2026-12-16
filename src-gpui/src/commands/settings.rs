@@ -178,8 +178,8 @@ pub fn set_close_to_tray(app: &Host, value: bool) -> Result<SettingsView, String
 }
 
 /// Turns AI access on or off: the pipe opens or closes at once.
-pub fn set_ai_access(app: &Host, value: bool) -> Result<SettingsView, String> {
-    app_commands::set_ai_access(app.settings(), value, |on| {
+pub fn establecer_acceso_ia(app: &Host, value: bool) -> Result<SettingsView, String> {
+    app_commands::establecer_acceso_ia(app.settings(), value, |on| {
         crate::automation::apply(app, on)
     })?;
     Ok(settings_view(app))

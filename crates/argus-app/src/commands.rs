@@ -928,7 +928,7 @@ pub fn rollback_imported_settings(store: &SettingsStore, previous: Settings) {
 }
 
 /// Saves whether AI clients are answered; `apply` opens or closes the pipe.
-pub fn set_ai_access(
+pub fn establecer_acceso_ia(
     store: &SettingsStore,
     value: bool,
     apply: impl FnOnce(bool),
@@ -938,6 +938,15 @@ pub fn set_ai_access(
         .map_err(|e| os_message::io_error(&e))?;
     apply(value);
     Ok(())
+}
+
+#[deprecated(note = "Usa establecer_acceso_ia en su lugar")]
+pub fn set_ai_access(
+    store: &SettingsStore,
+    value: bool,
+    apply: impl FnOnce(bool),
+) -> Result<(), String> {
+    establecer_acceso_ia(store, value, apply)
 }
 
 /// Saves the tray's settings `patch` gives; the icon follows at once.
