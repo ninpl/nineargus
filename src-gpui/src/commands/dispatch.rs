@@ -246,9 +246,9 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
             Ok(AppReply::Unit)
         }
         AppCommand::ResumeHotkey => Ok(AppReply::Settings(commands::resume_hotkey(host))),
-        AppCommand::SetAutostart { enabled } => {
-            Ok(AppReply::Settings(commands::set_autostart(host, enabled)?))
-        }
+        AppCommand::SetAutostart { enabled } => Ok(AppReply::Settings(
+            commands::establecer_inicio_automatico(host, enabled)?,
+        )),
         AppCommand::SetRules { rules } => Ok(AppReply::Settings(commands::set_rules(host, rules)?)),
         AppCommand::RuleStats => Ok(AppReply::RuleStats(commands::rule_stats(app))),
         AppCommand::HistoryRange => Ok(AppReply::HistoryRange(commands::history_range(dir))),

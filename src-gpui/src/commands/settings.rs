@@ -268,7 +268,7 @@ pub fn resume_hotkey(app: &Host) -> SettingsView {
     settings_view(app)
 }
 
-pub fn set_autostart(app: &Host, enabled: bool) -> Result<SettingsView, String> {
+pub fn establecer_inicio_automatico(app: &Host, enabled: bool) -> Result<SettingsView, String> {
     let product = &app.package_info().name;
     if !enabled {
         autostart::disable(product)?;
