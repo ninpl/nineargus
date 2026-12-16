@@ -813,11 +813,16 @@ pub fn complete_onboarding(store: &SettingsStore, version: u32) -> Result<(), St
     Ok(())
 }
 
-pub fn set_whats_new(store: &SettingsStore, enabled: bool) -> Result<(), String> {
+pub fn establecer_novedades(store: &SettingsStore, enabled: bool) -> Result<(), String> {
     store
         .update(|s| s.whats_new = enabled)
         .map_err(|e| os_message::io_error(&e))?;
     Ok(())
+}
+
+#[deprecated(note = "Usa establecer_novedades en su lugar")]
+pub fn set_whats_new(store: &SettingsStore, enabled: bool) -> Result<(), String> {
+    establecer_novedades(store, enabled)
 }
 
 pub fn set_update_notify(store: &SettingsStore, enabled: bool) -> Result<(), String> {

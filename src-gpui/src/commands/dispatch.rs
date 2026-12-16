@@ -206,9 +206,9 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
         AppCommand::CompleteOnboarding { version } => Ok(AppReply::Settings(
             commands::complete_onboarding(host, version)?,
         )),
-        AppCommand::SetWhatsNew { enabled } => {
-            Ok(AppReply::Settings(commands::set_whats_new(host, enabled)?))
-        }
+        AppCommand::SetWhatsNew { enabled } => Ok(AppReply::Settings(
+            commands::establecer_novedades(host, enabled)?,
+        )),
         AppCommand::SetUpdateNotify { enabled } => Ok(AppReply::Settings(
             commands::set_update_notify(host, enabled)?,
         )),

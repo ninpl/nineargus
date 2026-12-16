@@ -136,8 +136,8 @@ pub fn complete_onboarding(app: &Host, version: u32) -> Result<SettingsView, Str
 }
 
 /// Whether the first start of a new version shows what it changed.
-pub fn set_whats_new(app: &Host, enabled: bool) -> Result<SettingsView, String> {
-    app_commands::set_whats_new(app.settings(), enabled)?;
+pub fn establecer_novedades(app: &Host, enabled: bool) -> Result<SettingsView, String> {
+    app_commands::establecer_novedades(app.settings(), enabled)?;
     Ok(settings_view(app))
 }
 
