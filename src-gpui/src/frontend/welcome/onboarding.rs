@@ -3,7 +3,7 @@ use super::super::*;
 use super::configuration;
 use crate::hotkey::HotkeyError;
 use crate::settings::{
-    DesktopMonitorPatch, TaskbarMonitorPatch, Theme, TrayIcon, TrayPatch, UpdateChannel,
+    CanalActualizacion, DesktopMonitorPatch, TaskbarMonitorPatch, Theme, TrayIcon, TrayPatch,
     UpdateRoute,
 };
 use crate::updater::UpdatePhase;
@@ -792,17 +792,21 @@ impl Desktop {
                     .child(
                         self.onboarding_row(
                             label("onboarding.update.channel"),
-                            (channel == UpdateChannel::Beta)
+                            (channel == CanalActualizacion::Beta)
                                 .then(|| label("onboarding.update.betaHint")),
                             self.segments(
                                 "onboarding-channel",
-                                [UpdateChannel::Stable, UpdateChannel::Beta]
+                                [CanalActualizacion::Stable, CanalActualizacion::Beta]
                                     .into_iter()
                                     .map(|value| {
                                         (
                                             label(match value {
-                                                UpdateChannel::Stable => "onboarding.update.stable",
-                                                UpdateChannel::Beta => "onboarding.update.beta",
+                                                CanalActualizacion::Stable => {
+                                                    "onboarding.update.stable"
+                                                }
+                                                CanalActualizacion::Beta => {
+                                                    "onboarding.update.beta"
+                                                }
                                             }),
                                             None,
                                             FrontendAction::Preference(

@@ -10,8 +10,8 @@ use serde_json::{Value, json};
 use crate::explorer::RestartError;
 use crate::hotkey::HotkeyError;
 use crate::settings::{
-    DesktopMonitorPatch, GraphicsAdapter, HistoryOptionsPatch, Idioma, Settings, SettingsView,
-    TaskbarMonitorPatch, Theme, ThresholdsPatch, TrayPatch, UpdateChannel, UpdateRoute,
+    CanalActualizacion, DesktopMonitorPatch, GraphicsAdapter, HistoryOptionsPatch, Idioma,
+    Settings, SettingsView, TaskbarMonitorPatch, Theme, ThresholdsPatch, TrayPatch, UpdateRoute,
 };
 use crate::tasks::{TaskError, TaskOptions};
 use crate::updater::{InstallError, UpdateStatus};
@@ -740,7 +740,7 @@ pub enum AppCommand {
     InstallUpdate,
     SetUpdateSettings {
         check: bool,
-        channel: UpdateChannel,
+        channel: CanalActualizacion,
         route: UpdateRoute,
         proxy: String,
     },

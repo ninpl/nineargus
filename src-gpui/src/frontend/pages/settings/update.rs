@@ -5,13 +5,13 @@ use super::super::section_rail::SectionCard;
 use super::*;
 use crate::frontend::backend::settings_edit::{UpdateChange, typed_proxy, update_settings};
 use crate::frontend::widgets::{ButtonExt, Field, Tone};
-use crate::settings::{UpdateChannel, UpdateRoute};
+use crate::settings::{CanalActualizacion, UpdateRoute};
 use crate::updater::UpdatePhase;
 
 /// The channels on offer, each with the text that names it.
-const CHANNELS: [(UpdateChannel, &str); 2] = [
-    (UpdateChannel::Stable, "settings.update.channel.stable"),
-    (UpdateChannel::Beta, "settings.update.channel.beta"),
+const CHANNELS: [(CanalActualizacion, &str); 2] = [
+    (CanalActualizacion::Stable, "settings.update.channel.stable"),
+    (CanalActualizacion::Beta, "settings.update.channel.beta"),
 ];
 
 /// The routes on offer, each with the text that names it.

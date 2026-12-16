@@ -32,7 +32,7 @@ use argus_core::tr;
 use argus_update_signature::{Arch, Artifact};
 use serde::{Deserialize, Serialize};
 
-use crate::settings::{UpdateChannel, UpdateRoute};
+use crate::settings::{CanalActualizacion, UpdateRoute};
 
 /// The upstream repository and its official release distribution hosts.
 pub(crate) const REPO: &str = "https://github.com/Ray-lea/Argus";
@@ -83,7 +83,7 @@ struct NotesPayload {
 #[serde(rename_all = "camelCase")]
 struct Pending {
     version: String,
-    channel: UpdateChannel,
+    channel: CanalActualizacion,
     /// The installer's file name in the updates folder.
     file: String,
     signature: String,
@@ -320,10 +320,10 @@ impl ReleaseSource {
         }
     }
 
-    fn manifest(&self, channel: UpdateChannel) -> Result<Url, String> {
+    fn manifest(&self, channel: CanalActualizacion) -> Result<Url, String> {
         let file = match channel {
-            UpdateChannel::Stable => "latest.json",
-            UpdateChannel::Beta => "beta.json",
+            CanalActualizacion::Stable => "latest.json",
+            CanalActualizacion::Beta => "beta.json",
         };
         match self {
             Self::Official => via(&format!("{OFFICIAL_FEEDS}/{file}"), None),
@@ -616,12 +616,15 @@ fn notes_for(
 /// The release `source` offers in `channel`. A prerelease the stable
 /// channel's manifest names fails the source (`Error::Prerelease`): the next
 /// one is asked, and an installer kept meanwhile stays.
-async fn find(channel: UpdateChannel, source: &ReleaseSource) -> Result<Option<Update>, Failed> {
+async fn find(
+    channel: CanalActualizacion,
+    source: &ReleaseSource,
+) -> Result<Option<Update>, Failed> {
     crate::update_transport::check(
         source.manifest(channel).map_err(Failed::address)?,
         &TrustedKeys::embedded(),
         MANIFEST_TIMEOUT,
-        channel == UpdateChannel::Beta,
+        channel == CanalActualizacion::Beta,
     )
     .await
     .map_err(|e| Failed::of(&e))
@@ -629,8 +632,8 @@ async fn find(channel: UpdateChannel, source: &ReleaseSource) -> Result<Option<U
 
 /// Whether `channel` offers `version`: the stable channel releases alone,
 /// the beta channel prereleases as well.
-fn offers(channel: UpdateChannel, version: &str) -> bool {
-    channel == UpdateChannel::Beta
+fn offers(channel: CanalActualizacion, version: &str) -> bool {
+    channel == CanalActualizacion::Beta
         || semver::Version::parse(version).is_ok_and(|version| version.pre.is_empty())
 }
 
@@ -1062,7 +1065,7 @@ fn ranks_above(version: &str, than: &str) -> bool {
 
 /// Whether an installer kept from an earlier run may still be offered in
 /// `channel`, once it passes its signatures again.
-fn restorable(pending: &Pending, channel: UpdateChannel) -> bool {
+fn restorable(pending: &Pending, channel: CanalActualizacion) -> bool {
     pending.channel == channel
         && offers(channel, &pending.version)
         && newer(&pending.version, env!("CARGO_PKG_VERSION"))
@@ -1566,7 +1569,7 @@ mod tests {
     fn a_proxy_that_makes_no_address_is_told_as_such() {
         crate::catalog::register();
         let source = ReleaseSource::Proxy("contoso proxy/".into());
-        let error = source.manifest(UpdateChannel::Stable).unwrap_err();
+        let error = source.manifest(CanalActualizacion::Stable).unwrap_err();
         assert_eq!(error, tr!("updater.proxyInvalid"));
         assert_ne!(error, "updater.proxyInvalid");
         assert_eq!(source.label(), "proxy");
@@ -1671,8 +1674,8 @@ mod tests {
             );
         }
         for (channel, file) in [
-            (UpdateChannel::Stable, "latest.json"),
-            (UpdateChannel::Beta, "beta.json"),
+            (CanalActualizacion::Stable, "latest.json"),
+            (CanalActualizacion::Beta, "beta.json"),
         ] {
             assert_eq!(
                 ReleaseSource::Official.manifest(channel).unwrap().as_str(),
@@ -2114,7 +2117,7 @@ mod tests {
     /// its source, `update_transport`). The beta channel takes both.
     #[test]
     fn the_stable_channel_takes_no_prereleases() {
-        let (stable, beta) = (UpdateChannel::Stable, UpdateChannel::Beta);
+        let (stable, beta) = (CanalActualizacion::Stable, CanalActualizacion::Beta);
         assert!(offers(stable, "1.2.3"));
         assert!(offers(stable, "1.2.3+583.g4c638d7"));
         assert!(!offers(stable, "1.2.3-beta.1"));

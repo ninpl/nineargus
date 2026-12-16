@@ -16,7 +16,7 @@ use std::time::Duration;
 use argus_core::rules::ProcessRule;
 
 use crate::app_command::{AppCommand, RequestMeta};
-use crate::settings::{Settings, UpdateChannel, UpdateRoute};
+use crate::settings::{CanalActualizacion, Settings, UpdateRoute};
 
 /// Makes the command that saves a change to a group of settings, from the
 /// settings held as it is sent: none when they hold the change already.
@@ -127,7 +127,7 @@ pub(in crate::frontend) fn quit(in_flight: bool, waiting: usize, waited: Duratio
 /// One of the update settings, which a single command saves together.
 pub(in crate::frontend) enum UpdateChange {
     Check(bool),
-    Channel(UpdateChannel),
+    Channel(CanalActualizacion),
     Route(UpdateRoute),
     Proxy(String),
 }
@@ -254,8 +254,8 @@ mod tests {
     use std::time::Duration;
 
     use super::{
-        AppCommand, ProcessRule, QUIT_WAIT, Quit, RequestMeta, Settings, SettingsQueue,
-        UpdateChange, UpdateChannel, UpdateRoute, add_rule, background_intervals, quit, rules,
+        AppCommand, CanalActualizacion, ProcessRule, QUIT_WAIT, Quit, RequestMeta, Settings,
+        SettingsQueue, UpdateChange, UpdateRoute, add_rule, background_intervals, quit, rules,
         update_settings,
     };
 
@@ -314,7 +314,7 @@ mod tests {
         let mut held = Settings::default();
         let mut queue = SettingsQueue::default();
         for edit in [
-            update_settings(UpdateChange::Channel(UpdateChannel::Beta)),
+            update_settings(UpdateChange::Channel(CanalActualizacion::Beta)),
             update_settings(UpdateChange::Route(UpdateRoute::Direct)),
             background_intervals("minimized", 10_000),
             background_intervals("tray", 30_000),
@@ -324,7 +324,7 @@ mod tests {
         answered(&mut queue, &mut held);
         assert_eq!(
             (held.update_channel, held.update_route),
-            (UpdateChannel::Beta, UpdateRoute::Direct)
+            (CanalActualizacion::Beta, UpdateRoute::Direct)
         );
         assert_eq!(
             (held.minimized_interval, held.tray_interval),
@@ -464,7 +464,7 @@ mod tests {
         let mut held = Settings::default();
         let mut queue = SettingsQueue::default();
         let first = queue.ask(
-            update_settings(UpdateChange::Channel(UpdateChannel::Beta)),
+            update_settings(UpdateChange::Channel(CanalActualizacion::Beta)),
             &held,
             false,
         );
@@ -484,7 +484,7 @@ mod tests {
         answered(&mut queue, &mut held);
         assert_eq!(
             (held.update_channel, held.update_route),
-            (UpdateChannel::Stable, UpdateRoute::Direct)
+            (CanalActualizacion::Stable, UpdateRoute::Direct)
         );
     }
 

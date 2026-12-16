@@ -335,8 +335,8 @@ mod tests {
 
     use super::*;
     use crate::settings::{
-        DeskLayout, DeskStyle, GraphicsAdapter, Idioma, Metric, Reading, SelectedAdapter,
-        TaskbarSize, Theme, TrayIcon, UpdateChannel,
+        CanalActualizacion, DeskLayout, DeskStyle, GraphicsAdapter, Idioma, Metric, Reading,
+        SelectedAdapter, TaskbarSize, Theme, TrayIcon,
     };
 
     fn sample_time() -> OffsetDateTime {
@@ -435,7 +435,7 @@ mod tests {
         // must revert to defaults rather than linger.
         local.close_to_tray = false;
         local.tray_icon = TrayIcon::Runner;
-        local.update_channel = UpdateChannel::Beta;
+        local.update_channel = CanalActualizacion::Beta;
         local.desktop_monitor.enabled = true;
         local.desktop_monitor.opacity = 70;
 
@@ -475,7 +475,7 @@ mod tests {
         // Transferable settings omitted from file revert to defaults:
         assert!(merged.close_to_tray);
         assert_eq!(merged.tray_icon, TrayIcon::default());
-        assert_eq!(merged.update_channel, UpdateChannel::default());
+        assert_eq!(merged.update_channel, CanalActualizacion::default());
         assert!(!merged.desktop_monitor.enabled);
         assert_eq!(merged.desktop_monitor.opacity, 100);
         // Local-only settings keep the machine's current values:
@@ -611,7 +611,7 @@ mod tests {
         source.history_keep_days = Some(14);
         source.history_processes = 40;
         source.update_check = false;
-        source.update_channel = UpdateChannel::Beta;
+        source.update_channel = CanalActualizacion::Beta;
         source.whats_new = false;
         source.desktop_monitor.enabled = true;
         source.desktop_monitor.style = DeskStyle::Curves;

@@ -205,12 +205,15 @@ pub use argus_core::monitors::{
 /// Which releases count as updates.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub enum UpdateChannel {
+pub enum CanalActualizacion {
     #[default]
     Stable,
     /// Prereleases as well as stable releases.
     Beta,
 }
+
+#[deprecated(note = "Usa CanalActualizacion en su lugar")]
+pub type UpdateChannel = CanalActualizacion;
 
 /// How update requests reach GitHub.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -295,7 +298,7 @@ pub struct Settings {
     /// Say in a Windows notification that an update waits while the window
     /// is not the one in use; off, only the window says it once shown.
     pub update_notify: bool,
-    pub update_channel: UpdateChannel,
+    pub update_channel: CanalActualizacion,
     pub update_route: UpdateRoute,
     /// GitHub proxy prefix, e.g. `https://gh-proxy.com/`.
     pub update_proxy: String,
@@ -342,7 +345,7 @@ impl Default for Settings {
             ai_access: false,
             update_check: false,
             update_notify: true,
-            update_channel: UpdateChannel::default(),
+            update_channel: CanalActualizacion::default(),
             update_route: UpdateRoute::default(),
             update_proxy: String::new(),
             whats_new: true,

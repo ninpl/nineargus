@@ -3,7 +3,7 @@ use argus_app::commands as app_commands;
 use super::HostShellPort;
 use super::settings::settings_view;
 use crate::native_runtime::Host;
-use crate::settings::{SettingsView, UpdateChannel, UpdateRoute};
+use crate::settings::{CanalActualizacion, SettingsView, UpdateRoute};
 use crate::updater::{self, UpdateStatus};
 
 pub fn update_status(app: &Host) -> UpdateStatus {
@@ -25,7 +25,7 @@ pub fn install_update(app: &Host) -> Result<(), updater::InstallError> {
 pub fn set_update_settings(
     app: &Host,
     check: bool,
-    channel: UpdateChannel,
+    channel: CanalActualizacion,
     route: UpdateRoute,
     proxy: String,
 ) -> Result<SettingsView, String> {
