@@ -210,7 +210,7 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
             commands::establecer_novedades(host, enabled)?,
         )),
         AppCommand::SetUpdateNotify { enabled } => Ok(AppReply::Settings(
-            commands::set_update_notify(host, enabled)?,
+            commands::establecer_notificacion_actualizacion(host, enabled)?,
         )),
         AppCommand::SetHardwareAcceleration { enabled } => Ok(AppReply::Settings(
             commands::set_hardware_acceleration(host, enabled)?,

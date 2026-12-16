@@ -142,8 +142,11 @@ pub fn establecer_novedades(app: &Host, enabled: bool) -> Result<SettingsView, S
 }
 
 /// Whether a Windows notification says that an update waits.
-pub fn set_update_notify(app: &Host, enabled: bool) -> Result<SettingsView, String> {
-    app_commands::set_update_notify(app.settings(), enabled)?;
+pub fn establecer_notificacion_actualizacion(
+    app: &Host,
+    enabled: bool,
+) -> Result<SettingsView, String> {
+    app_commands::establecer_notificacion_actualizacion(app.settings(), enabled)?;
     Ok(settings_view(app))
 }
 
