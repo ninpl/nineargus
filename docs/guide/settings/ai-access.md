@@ -1,32 +1,69 @@
-# AI 访问
+# Acceso de IA
 
-本页说明设置页 **AI 访问**分组：允许本机的 AI 客户端通过 MCP 只读查询 Argus 的数据，在客户端中添加 Argus 的方法（交给 AI 客户端自行配置或手动添加），可查询与不提供的数据，以及无法查询时的提示。
+Esta página explica el acceso MCP de solo lectura y su configuración en clientes de IA.
 
-## 开关与状态
+## Activación y estado
 
-**允许 AI 客户端访问**默认关闭。开启后，Argus 在本机创建一个仅供当前 Windows 用户访问的命名管道，供 AI 客户端查询；关闭后立即移除该管道。管道不接受其他计算机的连接。
+**Permitir clientes de IA** está desactivado por defecto.
 
-AI 客户端只能读取数据，不能结束进程、更改服务、启动项或设置。进程与性能读数取自最近一次采样，历史工具查询已保存的记录，服务与启动项在查询时读取当前列表。查询不会让 Argus 额外采样。
+### Canalización local
 
-关闭时，下方的访问状态与添加方式收起，开启后展开。**访问状态**卡片显示开关是否生效，以及 Argus 本次启动后最近一次被查询的时间和发起查询的客户端。无法创建管道时显示错误代码，关闭后重新开启即可重试。
+Al activarlo, NineArgus crea una canalización local accesible solo por el usuario actual de Windows.
 
-## 在 AI 客户端中添加 Argus
+La canalización no acepta conexiones de otros equipos. Al desactivar el acceso, se elimina de inmediato.
 
-AI 客户端以 stdio 方式启动 `argus.exe --mcp`。该进程不显示窗口，不请求管理员权限，经标准输入输出与客户端通信，再向正在运行的 Argus 查询。查询期间 Argus 须保持运行，可在托盘中常驻。
+Los clientes pueden leer datos, pero no finalizar procesos ni cambiar servicios, aplicaciones de inicio o ajustes.
 
-可执行命令或编辑文件的 AI 客户端（例如编程助手）可自行完成配置：
+Los procesos y lecturas de rendimiento proceden de la muestra más reciente.
 
-1. 在设置页的 **AI 访问**分组中，开启**允许 AI 客户端访问**。
-2. 单击**交给 AI 配置**卡片中的**复制指令**，把指令发送给该 AI 客户端。指令写明了服务器名称 `argus`、stdio 方式、程序路径与参数，并请客户端写入自身的 MCP 配置。
-3. 按客户端的说明重新加载 MCP 服务器。
+Las consultas de historial leen los datos guardados; servicios e inicio se consultan en el momento.
 
-客户端无法修改自身配置时，手动添加：
+Las consultas no fuerzan una nueva muestra de datos.
 
-1. 在设置页的 **AI 访问**分组中，开启**允许 AI 客户端访问**。
-2. 单击**客户端配置**卡片中的**复制配置**，把内容合并到 AI 客户端的 MCP 配置文件中。客户端只需填写命令时，单击**复制命令**。
-3. 重新启动 AI 客户端，或在其中重新加载 MCP 服务器。
+### Estado de las consultas
 
-复制的配置与以下示例类似，程序路径以卡片中显示的为准：
+Al desactivar el acceso, las tarjetas de estado y configuración se ocultan.
+
+La tarjeta **Estado del acceso** indica si el ajuste está activo y cuándo se recibió la última consulta.
+
+También muestra el cliente que la inició. Si no se crea la canalización, aparece el código de error.
+
+Desactivar y volver a activar el acceso reintenta la creación.
+
+## Añadir NineArgus a un cliente de IA
+
+El cliente inicia `argus.exe --mcp` mediante stdio.
+
+Ese proceso no muestra una ventana ni solicita permisos de administrador.
+
+Se comunica con el cliente mediante la entrada y salida estándar. Después consulta la instancia activa de NineArgus.
+
+NineArgus debe seguir ejecutándose durante las consultas; puede permanecer en la bandeja.
+
+### Configuración por medio del cliente
+
+Los clientes que pueden ejecutar comandos o editar archivos pueden configurarse por sí mismos:
+
+1. Active **Permitir clientes de IA** en el grupo **Acceso de IA**.
+2. Seleccione **Copiar instrucción** en la tarjeta **Configuración por el cliente de IA**.
+3. Envíe las instrucciones al cliente de IA y pídale que vuelva a cargar el servidor MCP.
+
+Las instrucciones identifican el servidor `argus`, el transporte stdio, la ruta del programa y el argumento.
+
+### Configuración manual
+
+Si el cliente no puede editar su configuración, añádala manualmente:
+
+### Pasos de configuración
+
+1. Active **Permitir clientes de IA** en el grupo **Acceso de IA**.
+2. Copie la configuración de la tarjeta **Configuración del cliente** y combínela con el archivo MCP.
+3. Si el cliente solo pide el comando, seleccione **Copiar comando**.
+4. Reinicie el cliente o vuelva a cargar el servidor MCP.
+
+### Ruta del programa
+
+El fragmento es similar a este ejemplo. Use la ruta que muestra NineArgus:
 
 ```json
 {
@@ -39,50 +76,100 @@ AI 客户端以 stdio 方式启动 `argus.exe --mcp`。该进程不显示窗口�
 }
 ```
 
-免安装版的路径即程序所在的位置，移动程序后须重新复制配置。以管理员身份运行时，配置指向授权记录中的源程序；由[替换的任务管理器入口](task-manager.md)打开时，配置指向安装程序登记的主程序。两种情形各自仅在找不到对应的程序时，采用当前程序的路径。
+En la versión portátil, la ruta es la carpeta del ejecutable.
 
-## 可查询的内容
+Si se mueve el programa, copie de nuevo la configuración.
 
-AI 客户端可调用以下工具：
+Al ejecutarse como administrador, la configuración usa el programa de origen registrado en la autorización.
 
-| 工具 | 内容 |
+Al abrirse desde el acceso sustituido del [Administrador de tareas](task-manager.md), usa la aplicación instalada.
+
+En ambos casos, se usa la ruta del proceso actual si falta el programa registrado.
+
+## Datos disponibles
+
+El protocolo ofrece estas herramientas de consulta:
+
+### Herramientas
+
+| Herramienta | Datos |
 | --- | --- |
-| `get_overview` | CPU、内存、磁盘、网络适配器、GPU 与电池的当前读数，进程数量、疑似泄漏，以及历史记录的时间范围 |
-| `list_processes` | 按 CPU、内存、磁盘、网络或 GPU 占用排序的进程，可按名称筛选，或按程序合并 |
-| `get_process` | 单个进程的路径、发布者与版本、父进程与子进程、任务栏窗口标题、资源占用，以及是否以管理员身份运行、已暂停或处于效率模式 |
-| `list_history_metrics` | 一段时间内记录了哪些读数 |
-| `get_history_series` | 最多 8 项读数在一段时间内的平均值与最大值，最多 200 个点 |
-| `find_history_events` | 历史记录中 CPU、内存、GPU、磁盘、网络占用或 CPU 温度较高的时段，以及占用最多的程序 |
-| `get_history_processes` | 一段时间内各进程的平均或峰值 CPU、峰值内存、磁盘与网络总量、平均 GPU |
-| `get_history_moment` | 某一时刻记录的系统读数与 CPU 占用最高的进程 |
-| `list_services` | Windows 服务的状态、启动类型与进程 ID，可按状态或名称筛选 |
-| `list_startup_items` | 启动项的名称、发布者、位置、是否启用、更改时是否需要管理员权限及程序路径 |
+| `get_overview` | Lecturas actuales, procesos, fugas y cobertura del historial |
+| `list_processes` | Procesos ordenados por carga; filtro por nombre o agrupación por programa |
+| `get_process` | Ruta, editor, versión, procesos padre e hijos, título de ventana y recursos |
+| `list_history_metrics` | Lecturas registradas durante un intervalo |
+| `get_history_series` | Promedio y máximo de hasta 8 lecturas y 200 puntos |
+| `find_history_events` | Picos de recursos y temperatura; programas con mayor actividad |
+| `get_history_processes` | CPU media o máxima, pico de memoria, totales de disco/red y media GPU |
+| `get_history_moment` | Lecturas del sistema y procesos con mayor uso de CPU en un instante |
+| `list_services` | Estado, tipo de inicio e ID de proceso; permite filtrar por estado o nombre |
+| `list_startup_items` | Nombre, editor, ubicación, estado, permiso de administrador al cambiarlo y ruta |
 
-历史工具读取[数据与历史](data.md)中保存的记录。关闭**记录历史**后，仍可查询已保存的记录。
+### Datos de procesos
 
-Argus 以管理员身份运行时，回答包含 Argus 以该身份读取到的数据，例如普通权限下不可见的计划任务。
+`get_process` también indica si el proceso se ejecuta como administrador, está suspendido o usa el modo de eficiencia.
 
-## 不提供的数据
+El título de ventana de `get_process` es el que aparece en la barra de tareas.
 
-以下数据不通过 AI 访问提供：
+El resumen incluye CPU, memoria, discos, adaptadores de red, GPU y batería.
 
-- 进程的命令行与运行账户。
-- 网络连接、IP 地址与 MAC 地址。
-- 硬件序列号，以及磁盘详细信息中的 SMART 属性与健康日志。系统概况仍提供磁盘的型号、容量、卷与介质类型。
-- 进程打开的句柄与文件占用。系统概况与进程回答仅提供句柄数量。
-- 服务与启动项的命令行参数和登录账户。
+Los procesos se ordenan por uso de CPU, memoria, disco, red o GPU.
 
-路径中当前用户的文件夹以环境变量代替，例如 `%LOCALAPPDATA%\Microsoft\OneDrive\OneDrive.exe`。其他账户的用户文件夹写作 `<user>`，网络共享路径中的服务器名称或地址写作 `<host>`。进程、服务与启动项的名称和路径仍可反映已安装的软件。AI 客户端可能把查询结果发送给其使用的模型服务，开启前请确认该客户端的隐私规则。
+Los eventos de historial pueden ser de CPU, memoria, GPU, disco, red o temperatura de CPU.
 
-## 无法查询时的提示
+### Historial y permisos
 
-`argus.exe --mcp` 无法从 Argus 取得回答时，以英文告诉 AI 客户端原因：
+Los datos de historial proceden de los registros guardados en [Datos e historial](data.md).
 
-| 提示 | 原因 | 处理 |
+Desactivar **Registrar historial** no borra los registros existentes; se pueden seguir consultando.
+
+Si NineArgus se ejecuta como administrador, las respuestas incluyen los datos visibles para esa cuenta.
+
+Esto puede incluir tareas programadas que no sean visibles con permisos estándar.
+
+## Datos excluidos
+
+El acceso de IA no proporciona:
+
+### Campos no compartidos
+
+- Líneas de comandos ni cuentas de usuario de los procesos.
+- Conexiones de red, direcciones IP ni direcciones MAC.
+- Números de serie de hardware ni datos SMART o registros de salud del disco.
+- Identificadores de archivos abiertos ni información de archivos ocupados.
+- Parámetros de comandos o cuentas de inicio de sesión de servicios y aplicaciones de inicio.
+
+### Privacidad de las rutas
+
+El resumen del sistema sí muestra modelo, capacidad, volúmenes y tipo de medio de los discos.
+
+La cantidad de identificadores abiertos también aparece en los datos de procesos.
+
+En las rutas, las carpetas del usuario actual se sustituyen por variables de entorno.
+
+Por ejemplo, `%LOCALAPPDATA%\Microsoft\OneDrive\OneDrive.exe`.
+
+Las carpetas de otros usuarios se muestran como `<user>`.
+
+En las rutas compartidas, el nombre o la dirección del servidor se sustituyen por `<host>`.
+
+### Información visible para el modelo
+
+Los nombres y rutas de procesos, servicios e inicio pueden revelar el software instalado.
+
+El cliente de IA podría enviar los resultados a su servicio de modelos. Revise sus condiciones de privacidad antes de activarlo.
+
+## Errores de consulta
+
+Cuando `argus.exe --mcp` no puede obtener una respuesta, comunica el motivo al cliente en inglés.
+
+<!-- markdownlint-disable argus-table-cell-length -- los mensajes son literales del protocolo MCP -->
+| Mensaje | Causa | Solución |
 | --- | --- | --- |
-| `Argus is not running.` | Argus 未运行 | 启动 Argus |
-| `AI access is turned off in Argus.` | **允许 AI 客户端访问**已关闭 | 在设置页开启 |
-| `Argus is busy answering another request.` | 正在回答其他客户端的查询 | 稍后重试 |
-| `Argus did not answer: it answers only programs of the same Windows user that are not sandboxed.` | AI 客户端以其他 Windows 用户身份运行，或运行在沙盒、低完整性级别中 | 以运行 Argus 的用户身份在沙盒外启动 AI 客户端 |
-| `Argus answered in a form this program cannot read.` | 更新后，正在运行的 Argus 与 `argus.exe` 的版本不同 | 重新启动 Argus |
-| `Argus has not taken its first sample yet.` | Argus 刚刚启动 | 稍后重试 |
+| `Argus is not running.` | NineArgus no está abierto | Inicie NineArgus |
+| `AI access is turned off in Argus.` | El acceso de IA está desactivado | Actívelo en Ajustes |
+| `Argus is busy answering another request.` | Otro cliente está consultando | Vuelva a intentarlo más tarde |
+| `Argus did not answer: it answers only programs of the same Windows user that are not sandboxed.` | Otro usuario, un entorno aislado o baja integridad | Use la misma cuenta fuera del entorno aislado |
+| `Argus answered in a form this program cannot read.` | El proceso MCP y NineArgus usan versiones distintas | Reinicie NineArgus |
+| `Argus has not taken its first sample yet.` | NineArgus aún no tiene una muestra | Vuelva a intentarlo más tarde |
+<!-- markdownlint-enable argus-table-cell-length -->

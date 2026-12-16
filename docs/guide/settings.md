@@ -51,7 +51,7 @@ La guía de [sensores de kernel](settings/kernel-sensors.md) explica los requisi
 
 ## Acceso de IA
 
-El ajuste **Permitir acceso a clientes de IA** empieza desactivado.
+El ajuste **Permitir clientes de IA** empieza desactivado.
 
 Clientes de IA del mismo usuario de Windows pueden consultar procesos, rendimiento, historial, servicios e inicio mediante MCP.
 
