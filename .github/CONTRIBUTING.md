@@ -1,65 +1,65 @@
-# 参与贡献
+# Guía de contribución
 
-**简体中文** · [繁體中文](/.github/contributing/CONTRIBUTING.zh-TW.md) · [English](/.github/contributing/CONTRIBUTING.en.md) · [Español](/.github/contributing/CONTRIBUTING.es.md) · [Deutsch](/.github/contributing/CONTRIBUTING.de.md) · [日本語](/.github/contributing/CONTRIBUTING.ja.md) · [한국어](/.github/contributing/CONTRIBUTING.ko.md) · [Français](/.github/contributing/CONTRIBUTING.fr.md) · [Русский](/.github/contributing/CONTRIBUTING.ru.md) · [Türkçe](/.github/contributing/CONTRIBUTING.tr.md)
+**Español** · [繁體中文](/.github/contributing/CONTRIBUTING.zh-TW.md) · [English](/.github/contributing/CONTRIBUTING.en.md) · [Deutsch](/.github/contributing/CONTRIBUTING.de.md) · [日本語](/.github/contributing/CONTRIBUTING.ja.md) · [한국어](/.github/contributing/CONTRIBUTING.ko.md) · [Français](/.github/contributing/CONTRIBUTING.fr.md) · [Русский](/.github/contributing/CONTRIBUTING.ru.md) · [Türkçe](/.github/contributing/CONTRIBUTING.tr.md)
 
-感谢关注 Argus。提交问题和拉取请求之前，请先阅读本页。
+Gracias por su interés en NineArgus. Lea esta guía antes de abrir un issue o una solicitud de cambios.
 
-## 报告问题
+## Informar de un problema
 
-- Issue 模板分为缺陷报告、读数异常、功能建议和翻译问题；使用问题请在[讨论区](https://github.com/Ray-lea/Argus/discussions/categories/q-a)提问。每个 Issue 只写一个问题或需求。
-- 缺陷报告和读数异常需要诊断信息：在**关于**页单击**复制诊断信息**后粘贴，内容包括版本、运行状态、硬件与显示设置。旧版本没有此按钮或 Argus 无法启动时，请填写 Argus 完整版本、Windows 版本和安装方式。
-- 缺陷报告和读数异常必须附上诊断日志，未提供日志的 Issue 将直接关闭。诊断日志位于**关于 → 打开日志文件夹**；无法启动时，可在文件资源管理器地址栏输入 `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics`。附上涵盖问题时间的日志，注明发生时间和时区。整机冻结或蓝屏请使用已有记录，不要为填写表单再次触发。
-- 安全漏洞请勿公开提交，按[安全策略](/.github/SECURITY.md)私下报告。
+- Las plantillas de issue cubren errores, lecturas anómalas, sugerencias de funciones y problemas de traducción. Para dudas de uso, consulte los [issues del proyecto](https://github.com/ninpl/nineargus/issues). Cada issue debe describir un solo problema o solicitud.
+- Los informes de errores y lecturas anómalas requieren datos de diagnóstico. En **Acerca de**, pulse **Copiar información de diagnóstico** y adjunte el resultado. Incluye la versión, el estado de ejecución, el hardware y la configuración de pantalla. Si la versión no dispone de ese botón o Argus no se inicia, indique la versión completa, la versión de Windows y el método de instalación.
+- Adjunte el registro de diagnóstico a los informes de errores y lecturas anómalas. Los issues sin registro se cerrarán. Abra **Acerca de → Abrir carpeta de registros** o, si la aplicación no se inicia, use `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics` en el Explorador de archivos. Adjunte el registro que cubre el incidente e indique la hora y la zona horaria. Para bloqueos del equipo o pantallas azules, use los registros existentes; no vuelva a provocar el incidente para completar el formulario.
+- No publique vulnerabilidades en un issue. Use la [política de seguridad](/.github/SECURITY.md) para informar de ellas de forma privada.
 
-## 拉取请求
+## Solicitudes de cambios
 
-- 较大的改动（新功能、架构调整、新增依赖）请先开 Issue 讨论方向。
-- 一个拉取请求只处理一件事。
-- 需要管理员权限或内核驱动才能实现的功能，请先在 Issue 中说明必要性与安全边界。
+- Para cambios grandes —funciones, arquitectura o dependencias—, abra primero un issue para debatir el enfoque.
+- Cada solicitud de cambios debe centrarse en una sola tarea.
+- Si una función requiere permisos de administrador o un controlador de kernel, describa primero en un issue su necesidad y sus límites de seguridad.
 
 > [!IMPORTANT]
-> 涉及前端界面的拉取请求须充分验证并附上截图与录屏，较大规模的界面改版尤其需要完整提供。所有界面设计须符合现代 UI 标准，并与现有的应用内设计保持一致，原则见[设计原则](/docs/design/README.md)。不接受质量欠佳的前端设计贡献，未达到上述要求的拉取请求将直接关闭。
+> Las solicitudes que modifican la interfaz deben incluir capturas y grabaciones de la aplicación en ejecución y una verificación suficiente. Los rediseños extensos deben mostrar el flujo completo. Las propuestas deben seguir los principios de [diseño](/docs/design/README.md); las interfaces de baja calidad se cerrarán.
 
-### PR 说明
+### Descripción de la solicitud
 
-- 按 [PR 模板](/.github/pull_request_template.md)填写改动概述、原因、思路、明细、影响与验证；参考资料、新增功能和优化概述按需填写。正文可使用中文或英文，简单改动保持简短。
-- 新功能说明入口、使用步骤、默认状态、作用范围与操作结果，包括无数据、操作不可用或已经达到目标状态的情况。涉及设置、历史格式、IPC 或权限时说明兼容性与升级影响；依赖其他 PR 时列出合并顺序，并提供独立改动的比较链接。
-- UI 改动必须附改动后实际运行界面的截图，包括布局、样式、文案、交互和显示行为修复。已有界面调整建议附改动前对照；交互、动画、滚动改动或较大规模的界面改版须一并附上录屏或连续帧。图片应上传或嵌入 PR 正文，并说明页面状态、语言、主题、窗口尺寸和缩放；使用模拟数据时注明。截图只包含相关窗口或区域，方法见[截图与录制](/docs/development/gpui/verification.md#截图与录制)。
-- 验证记录包含提交或构建版本、环境、数据来源、操作步骤或命令、预期与实际结果，以及未覆盖的场景和原因。主分支已有失败需附基线提交及相同环境、相同命令的对照结果。后续改动影响行为时，同步更新说明、截图和相关验证结果。
+- Use la [plantilla de solicitud de cambios](/.github/pull_request_template.md) para resumir los cambios, el motivo, el enfoque, los detalles, el impacto y la validación. Añada referencias, funciones nuevas u optimizaciones cuando corresponda. La descripción puede estar en español o inglés; mantenga breves los cambios sencillos.
+- Para funciones nuevas, indique dónde se encuentran, cómo se usan, su estado predeterminado, alcance y resultado. Describa también qué ocurre si no hay datos, la acción no está disponible o ya se alcanzó el estado deseado. Si afecta a ajustes, historial, IPC o permisos, explique la compatibilidad y las consecuencias de actualizar. Si depende de otra solicitud, indique el orden de integración e incluya un enlace a la comparación de cambios independiente.
+- Todo cambio de interfaz debe incluir capturas reales de la versión modificada: disposición, estilo, texto, interacción y visibilidad. Para ajustes de una pantalla existente, añada una comparación del estado anterior cuando esté disponible. Los cambios de interacción, animación, desplazamiento o rediseños grandes también requieren una grabación o una secuencia de fotogramas. Inserte las imágenes en la descripción e indique pantalla, estado, idioma, tema, tamaño y escala de ventana. Incluya casos de ventana pequeña, texto grande o traducciones largas cuando sean pertinentes. Limite la captura a la ventana o zona modificada. Identifique los datos simulados. Consulte [capturas y grabaciones](/docs/development/gpui/verification.md#截图与录制).
+- La validación debe indicar la revisión o compilación, el entorno, el origen de los datos, los pasos o comandos, los resultados esperados y observados, las pruebas pendientes y sus motivos. Si la rama principal ya presenta un fallo, indique la revisión base y compárela con el mismo comando y entorno.
 
-### 开发环境
+### Entorno de desarrollo
 
-环境要求、常用命令与验证方法见[开发指南](/docs/development/README.md)，代码结构见[架构](/docs/architecture/README.md)。
+Consulte la [guía de desarrollo](/docs/development/README.md) para conocer el entorno, los comandos y la validación. La [guía de arquitectura](/docs/architecture/README.md) describe la estructura del código.
 
-### 提交前检查
+### Revisiones antes de enviar
 
-- 按影响范围完成本地验证：文档按[文档规范](/docs/development/docs-style.md)书写，运行 `pnpm docs:lint` 并核对差异与事实；注释核对差异与事实；文案检查格式并运行 `pnpm i18n`；Rust 和脚本改动运行相关测试及必要的编译检查；UI 改动核对实际画面与交互。
-- 正式发布前，或公共接口、数据格式、依赖、构建链等广泛变更难以通过局部验证覆盖时，运行完整的 `start.bat check`：Biome、文档检查、文案检查、生成代码检查、脚本测试、rustfmt、Clippy（`-D warnings`）与 Rust 测试。PR 的 GitHub Actions 仍运行完整检查，另外检查提交信息、依赖漏洞与第三方许可声明。
-- 采样、绘制、动画、缓存或调度等影响持续开销的改动，按[性能基线与测量](/docs/development/performance.md)提供对照数据和测量条件；静态排版与文案改动核对相关画面。卡顿与性能回退按缺陷处理。
-- 行为发生变化（快捷键、设置项、默认值、模块职责）时，同步更新相关文档和受影响的官网演示。依赖变化后运行 `node scripts/notices.mjs` 并提交更新的 `THIRD-PARTY-NOTICES.txt`。
+- Ejecute las comprobaciones adecuadas al alcance. Para documentación, siga la [guía de estilo](/docs/development/docs-style.md), ejecute `pnpm docs:lint` y compruebe el contenido y las referencias. Revise las diferencias de comentarios. Para textos localizados, compruebe el formato y ejecute `pnpm i18n`. Para cambios de Rust o scripts, ejecute las pruebas relacionadas y las comprobaciones de compilación necesarias. Revise la interfaz y la interacción cuando corresponda.
+- Antes de una publicación, o ante cambios amplios de interfaces públicas, formatos de datos, dependencias o cadena de compilación, ejecute la comprobación completa con `start.bat check`. Incluye Biome, documentación, traducciones, código generado, scripts, rustfmt, Clippy con `-D warnings` y pruebas de Rust. GitHub Actions ejecuta estas comprobaciones para cada solicitud y también revisa los mensajes de commit, vulnerabilidades de dependencias y avisos de licencias de terceros.
+- Para cambios que afecten al muestreo, dibujo, animaciones, cachés o planificación, adjunte mediciones comparables según la [guía de rendimiento](/docs/development/performance.md). Los cambios estáticos de disposición o texto requieren revisar las pantallas afectadas. Los bloqueos y regresiones de rendimiento se tratan como defectos.
+- Si cambia el comportamiento —atajos, ajustes, valores predeterminados o responsabilidades de módulos—, actualice la documentación y las demostraciones web afectadas. Al cambiar dependencias, ejecute `node scripts/notices.mjs` y adjunte el `THIRD-PARTY-NOTICES.txt` actualizado.
 
-### 提交信息
+### Mensajes de commit
 
-提交信息与拉取请求标题都须遵循 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/v1.0.0/)，格式为 `<type>(<scope>): <描述>`。拉取请求中会自动检查；本地可运行：
+Los mensajes de commit y los títulos de las solicitudes deben seguir [Conventional Commits](https://www.conventionalcommits.org/), con el formato `<type>(<scope>): <descripción>`. GitHub los valida automáticamente; localmente puede ejecutar:
 
 ```bash
 pnpm commitlint origin/main..HEAD
 ```
 
-可用的 type、scope 与示例见[提交与发布](/docs/development/release.md#提交信息)。
+Los tipos, ámbitos y ejemplos disponibles aparecen en [Commits y publicación](/docs/development/release.md#提交信息).
 
-### 代码约定
+### Convenciones de código
 
-- 界面文案使用中文书面语，新增或修改文案同步全部支持的语言，并遵循[多语言说明与术语表](/docs/development/i18n.md)；代码注释使用英文。
-- 采集层只使用 NT 原生接口与 Win32 API，不引入 WMI；标准用户权限下必须能正常工作。
-- 文本文件使用 LF 换行，`.bat` 文件使用 CRLF。
+- La interfaz admite los idiomas incluidos en `locales/`; el español es el idioma predeterminado de NineArgus. Siga la [guía de internacionalización y el glosario](/docs/development/i18n.md) al modificar textos. Los comentarios del código se escriben en inglés.
+- La capa de recopilación usa interfaces NT nativas y Win32; no incorpore WMI. La aplicación debe funcionar con permisos estándar.
+- Use finales de línea LF en archivos de texto y CRLF en archivos `.bat`.
 
-## AI 辅助贡献
+## Contribuciones con ayuda de IA
 
-使用 AI 辅助编写的 Issue 与拉取请求，须在正文中注明 AI 辅助编写，并写明所使用的模型型号与版本。无论是正文整理还是代码与文档编写，均须写出具体的模型名称与版本号，不要仅标注“AI”或工具名称。
+Indique en la descripción de los issues y solicitudes de cambios redactados con ayuda de IA que se utilizó esa asistencia e identifique el modelo y su versión. Esto se aplica a la redacción y al código, comentarios y documentación; no basta con mencionar «IA» o el nombre de una herramienta.
 
-仅由 AI 生成、缺乏上下文、未经人工核对或未清晰说明具体情况的 Issue 将直接关闭。
+Los issues generados únicamente por IA, sin contexto, revisión humana o una descripción clara de la situación, se cerrarán.
 
-## 许可
+## Licencia
 
-提交到本仓库的贡献，按与项目相同的 [GNU Affero General Public License 第 3 版或任何更高版本](/LICENSE)（AGPL-3.0-or-later）授权。
+Las contribuciones a este repositorio se distribuyen bajo la misma licencia del proyecto: [GNU Affero General Public License, versión 3 o posterior](/LICENSE) (AGPL-3.0-or-later).
