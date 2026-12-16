@@ -771,7 +771,7 @@ pub fn reveal_in_explorer(shell: &dyn ShellPort, path: String) -> Result<(), Str
 
 /// Switches the language at once; the change is left to save
 /// (`SettingsStore::save`) off the interface thread.
-pub fn set_language(
+pub fn establecer_idioma(
     store: &SettingsStore,
     shell: &dyn ShellPort,
     language: Idioma,
@@ -781,6 +781,16 @@ pub fn set_language(
     apply_catalog(language.resolver_locale());
     shell.apply_language();
     unsaved
+}
+
+#[deprecated(note = "Usa establecer_idioma en su lugar")]
+pub fn set_language(
+    store: &SettingsStore,
+    shell: &dyn ShellPort,
+    language: Idioma,
+    apply_catalog: impl FnOnce(Locale),
+) -> Unsaved {
+    establecer_idioma(store, shell, language, apply_catalog)
 }
 
 /// Switches the theme at once; the change is left to save

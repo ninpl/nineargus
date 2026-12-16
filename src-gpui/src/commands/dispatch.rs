@@ -33,7 +33,7 @@ pub enum OnMain {
 pub fn execute_on_main(host: &Host, command: AppCommand) -> OnMain {
     match command {
         AppCommand::SetLanguage { language } => {
-            let (view, unsaved) = commands::set_language(host, language);
+            let (view, unsaved) = commands::establecer_idioma(host, language);
             OnMain::Saving {
                 reply: Ok(AppReply::Settings(view)),
                 unsaved,

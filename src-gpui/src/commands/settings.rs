@@ -77,11 +77,15 @@ pub fn manage_privileged_service(
 
 /// Switches the language at once; the change is returned to save off the
 /// interface thread ([`save_change`]).
-pub fn set_language(app: &Host, language: Idioma) -> (SettingsView, Unsaved) {
-    let unsaved =
-        app_commands::set_language(app.settings(), &HostShellPort(Some(app)), language, |loc| {
+pub fn establecer_idioma(app: &Host, language: Idioma) -> (SettingsView, Unsaved) {
+    let unsaved = app_commands::establecer_idioma(
+        app.settings(),
+        &HostShellPort(Some(app)),
+        language,
+        |loc| {
             crate::catalog::set_locale(loc);
-        });
+        },
+    );
     (settings_view(app), unsaved)
 }
 
