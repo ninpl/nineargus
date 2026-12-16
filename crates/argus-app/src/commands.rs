@@ -876,11 +876,16 @@ pub fn note_version_seen(store: &SettingsStore, version: &str) -> Result<(), Str
     Ok(())
 }
 
-pub fn set_close_to_tray(store: &SettingsStore, value: bool) -> Result<(), String> {
+pub fn establecer_cierre_en_bandeja(store: &SettingsStore, value: bool) -> Result<(), String> {
     store
         .update(|s| s.close_to_tray = value)
         .map_err(|e| os_message::io_error(&e))?;
     Ok(())
+}
+
+#[deprecated(note = "Usa establecer_cierre_en_bandeja en su lugar")]
+pub fn set_close_to_tray(store: &SettingsStore, value: bool) -> Result<(), String> {
+    establecer_cierre_en_bandeja(store, value)
 }
 
 /// Exports current in-memory settings and preferences to `path`.

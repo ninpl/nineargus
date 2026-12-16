@@ -220,7 +220,7 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
         )),
         AppCommand::NoteVersionSeen => Ok(AppReply::Settings(commands::note_version_seen(host)?)),
         AppCommand::SetCloseToTray { enabled } => Ok(AppReply::Settings(
-            commands::set_close_to_tray(host, enabled)?,
+            commands::establecer_cierre_en_bandeja(host, enabled)?,
         )),
         AppCommand::SetAiAccess { enabled } => Ok(AppReply::Settings(
             commands::establecer_acceso_ia(host, enabled)?,

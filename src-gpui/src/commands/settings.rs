@@ -172,8 +172,8 @@ pub fn note_version_seen(app: &Host) -> Result<SettingsView, String> {
     Ok(settings_view(app))
 }
 
-pub fn set_close_to_tray(app: &Host, value: bool) -> Result<SettingsView, String> {
-    app_commands::set_close_to_tray(app.settings(), value)?;
+pub fn establecer_cierre_en_bandeja(app: &Host, value: bool) -> Result<SettingsView, String> {
+    app_commands::establecer_cierre_en_bandeja(app.settings(), value)?;
     Ok(settings_view(app))
 }
 
