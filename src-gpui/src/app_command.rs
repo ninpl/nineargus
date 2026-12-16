@@ -11,7 +11,8 @@ use crate::explorer::RestartError;
 use crate::hotkey::HotkeyError;
 use crate::settings::{
     CanalActualizacion, DesktopMonitorPatch, GraphicsAdapter, HistoryOptionsPatch, Idioma,
-    Settings, SettingsView, TaskbarMonitorPatch, Theme, ThresholdsPatch, TrayPatch, UpdateRoute,
+    RutaActualizacion, Settings, SettingsView, TaskbarMonitorPatch, Theme, ThresholdsPatch,
+    TrayPatch,
 };
 use crate::tasks::{TaskError, TaskOptions};
 use crate::updater::{InstallError, UpdateStatus};
@@ -741,7 +742,7 @@ pub enum AppCommand {
     SetUpdateSettings {
         check: bool,
         channel: CanalActualizacion,
-        route: UpdateRoute,
+        route: RutaActualizacion,
         proxy: String,
     },
     OpenReleasePage {

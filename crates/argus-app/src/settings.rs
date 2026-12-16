@@ -218,7 +218,7 @@ pub type UpdateChannel = CanalActualizacion;
 /// How update requests reach GitHub.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub enum UpdateRoute {
+pub enum RutaActualizacion {
     /// GitHub first, then the proxies.
     Auto,
     #[default]
@@ -226,6 +226,9 @@ pub enum UpdateRoute {
     /// Only the chosen proxy.
     Proxy,
 }
+
+#[deprecated(note = "Usa RutaActualizacion en su lugar")]
+pub type UpdateRoute = RutaActualizacion;
 
 /// Groups of settings in it (the monitors, what history records) are saved
 /// without their defaults too: their structs read a missing field as its
@@ -299,7 +302,7 @@ pub struct Settings {
     /// is not the one in use; off, only the window says it once shown.
     pub update_notify: bool,
     pub update_channel: CanalActualizacion,
-    pub update_route: UpdateRoute,
+    pub update_route: RutaActualizacion,
     /// GitHub proxy prefix, e.g. `https://gh-proxy.com/`.
     pub update_proxy: String,
     /// Show what a new version changed on its first start; off, a notice
@@ -346,7 +349,7 @@ impl Default for Settings {
             update_check: false,
             update_notify: true,
             update_channel: CanalActualizacion::default(),
-            update_route: UpdateRoute::default(),
+            update_route: RutaActualizacion::default(),
             update_proxy: String::new(),
             whats_new: true,
             hardware_acceleration: true,
@@ -520,7 +523,7 @@ mod tests {
         let ajustes: Settings = serde_json::from_str("{}").unwrap();
         assert_eq!(ajustes.language, Idioma::Locale(Locale::EsEs));
         assert!(!ajustes.update_check);
-        assert_eq!(ajustes.update_route, UpdateRoute::Direct);
+        assert_eq!(ajustes.update_route, RutaActualizacion::Direct);
         assert!(ajustes.update_proxy.is_empty());
         assert!(!ajustes.ai_access);
         assert!(!ajustes.kernel_sensors);
@@ -534,7 +537,7 @@ mod tests {
         .unwrap();
         assert_eq!(ajustes.language, Idioma::System);
         assert!(ajustes.update_check);
-        assert_eq!(ajustes.update_route, UpdateRoute::Auto);
+        assert_eq!(ajustes.update_route, RutaActualizacion::Auto);
         assert_eq!(ajustes.update_proxy, "https://example.invalid/");
         let guardado = serde_json::to_value(&ajustes).unwrap();
         assert_eq!(guardado["language"], "system");

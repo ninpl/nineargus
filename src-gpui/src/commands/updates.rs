@@ -3,7 +3,7 @@ use argus_app::commands as app_commands;
 use super::HostShellPort;
 use super::settings::settings_view;
 use crate::native_runtime::Host;
-use crate::settings::{CanalActualizacion, SettingsView, UpdateRoute};
+use crate::settings::{CanalActualizacion, RutaActualizacion, SettingsView};
 use crate::updater::{self, UpdateStatus};
 
 pub fn update_status(app: &Host) -> UpdateStatus {
@@ -26,7 +26,7 @@ pub fn set_update_settings(
     app: &Host,
     check: bool,
     channel: CanalActualizacion,
-    route: UpdateRoute,
+    route: RutaActualizacion,
     proxy: String,
 ) -> Result<SettingsView, String> {
     let proxy = updater::normalize_proxy(&proxy)?;

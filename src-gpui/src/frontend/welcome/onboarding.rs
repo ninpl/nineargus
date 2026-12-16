@@ -3,8 +3,8 @@ use super::super::*;
 use super::configuration;
 use crate::hotkey::HotkeyError;
 use crate::settings::{
-    CanalActualizacion, DesktopMonitorPatch, TaskbarMonitorPatch, Theme, TrayIcon, TrayPatch,
-    UpdateRoute,
+    CanalActualizacion, DesktopMonitorPatch, RutaActualizacion, TaskbarMonitorPatch, Theme,
+    TrayIcon, TrayPatch,
 };
 use crate::updater::UpdatePhase;
 use argus_service::ServiceState;
@@ -753,7 +753,11 @@ impl Desktop {
             }
             "update" => {
                 let channel = settings.update_channel;
-                let routes = [UpdateRoute::Auto, UpdateRoute::Direct, UpdateRoute::Proxy];
+                let routes = [
+                    RutaActualizacion::Auto,
+                    RutaActualizacion::Direct,
+                    RutaActualizacion::Proxy,
+                ];
                 let route = settings.update_route;
                 let disabled = self
                     .held

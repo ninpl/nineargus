@@ -32,7 +32,7 @@ use argus_core::tr;
 use argus_update_signature::{Arch, Artifact};
 use serde::{Deserialize, Serialize};
 
-use crate::settings::{CanalActualizacion, UpdateRoute};
+use crate::settings::{CanalActualizacion, RutaActualizacion};
 
 /// The upstream repository and its official release distribution hosts.
 pub(crate) const REPO: &str = "https://github.com/Ray-lea/Argus";
@@ -367,11 +367,11 @@ fn on_github(url: &Url) -> bool {
     Url::parse(REPO).is_ok_and(|repo| repo.origin() == url.origin())
 }
 
-fn sources(route: UpdateRoute, proxy: &str) -> Vec<ReleaseSource> {
+fn sources(route: RutaActualizacion, proxy: &str) -> Vec<ReleaseSource> {
     match route {
-        UpdateRoute::Direct => vec![ReleaseSource::GitHub],
-        UpdateRoute::Proxy => vec![ReleaseSource::Proxy(proxy.into())],
-        UpdateRoute::Auto => {
+        RutaActualizacion::Direct => vec![ReleaseSource::GitHub],
+        RutaActualizacion::Proxy => vec![ReleaseSource::Proxy(proxy.into())],
+        RutaActualizacion::Auto => {
             let mut all = vec![
                 ReleaseSource::GitHub,
                 ReleaseSource::Official,
@@ -1531,14 +1531,14 @@ mod tests {
     fn sources_follow_the_route() {
         let proxy = "https://example.org/";
         assert_eq!(
-            sources(UpdateRoute::Direct, proxy),
+            sources(RutaActualizacion::Direct, proxy),
             vec![ReleaseSource::GitHub]
         );
         assert_eq!(
-            sources(UpdateRoute::Proxy, proxy),
+            sources(RutaActualizacion::Proxy, proxy),
             vec![ReleaseSource::Proxy(proxy.into())]
         );
-        let auto = sources(UpdateRoute::Auto, PROXY_PRESETS[1]);
+        let auto = sources(RutaActualizacion::Auto, PROXY_PRESETS[1]);
         assert_eq!(auto[0], ReleaseSource::GitHub);
         assert_eq!(auto[1], ReleaseSource::Official);
         assert_eq!(auto[2], ReleaseSource::Proxy(PROXY_PRESETS[1].into()));

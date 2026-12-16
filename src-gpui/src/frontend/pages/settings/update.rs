@@ -5,7 +5,7 @@ use super::super::section_rail::SectionCard;
 use super::*;
 use crate::frontend::backend::settings_edit::{UpdateChange, typed_proxy, update_settings};
 use crate::frontend::widgets::{ButtonExt, Field, Tone};
-use crate::settings::{CanalActualizacion, UpdateRoute};
+use crate::settings::{CanalActualizacion, RutaActualizacion};
 use crate::updater::UpdatePhase;
 
 /// The channels on offer, each with the text that names it.
@@ -15,10 +15,10 @@ const CHANNELS: [(CanalActualizacion, &str); 2] = [
 ];
 
 /// The routes on offer, each with the text that names it.
-const ROUTES: [(UpdateRoute, &str); 3] = [
-    (UpdateRoute::Auto, "settings.update.route.auto"),
-    (UpdateRoute::Direct, "settings.update.route.direct"),
-    (UpdateRoute::Proxy, "settings.update.route.proxy"),
+const ROUTES: [(RutaActualizacion, &str); 3] = [
+    (RutaActualizacion::Auto, "settings.update.route.auto"),
+    (RutaActualizacion::Direct, "settings.update.route.direct"),
+    (RutaActualizacion::Proxy, "settings.update.route.proxy"),
 ];
 
 impl Desktop {
@@ -395,7 +395,7 @@ impl Desktop {
             "settings.update.route.desc",
             vec![route_select],
         ));
-        if route != UpdateRoute::Direct {
+        if route != RutaActualizacion::Direct {
             let proxy = self.held.settings.update_proxy.clone();
             let presets = crate::updater::PROXY_PRESETS;
             let custom = self.overlay.proxy_draft.is_some() || !presets.contains(&proxy.as_str());
@@ -447,7 +447,7 @@ impl Desktop {
                 "updateProxy",
                 "TransferIcon",
                 "settings.update.proxy.label",
-                if route == UpdateRoute::Auto {
+                if route == RutaActualizacion::Auto {
                     "settings.update.proxy.fallback"
                 } else {
                     "settings.update.proxy.only"
