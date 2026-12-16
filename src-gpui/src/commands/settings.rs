@@ -91,8 +91,8 @@ pub fn establecer_idioma(app: &Host, language: Idioma) -> (SettingsView, Unsaved
 
 /// Switches the theme at once; the change is returned to save off the
 /// interface thread ([`save_change`]).
-pub fn set_theme(app: &Host, theme: Theme) -> (SettingsView, Unsaved) {
-    let unsaved = app_commands::set_theme(app.settings(), &HostShellPort(Some(app)), theme);
+pub fn establecer_tema(app: &Host, theme: Theme) -> (SettingsView, Unsaved) {
+    let unsaved = app_commands::establecer_tema(app.settings(), &HostShellPort(Some(app)), theme);
     (settings_view(app), unsaved)
 }
 

@@ -41,7 +41,7 @@ pub fn execute_on_main(host: &Host, command: AppCommand) -> OnMain {
             }
         }
         AppCommand::SetTheme { theme } => {
-            let (view, unsaved) = commands::set_theme(host, theme);
+            let (view, unsaved) = commands::establecer_tema(host, theme);
             OnMain::Saving {
                 reply: Ok(AppReply::Settings(view)),
                 unsaved,

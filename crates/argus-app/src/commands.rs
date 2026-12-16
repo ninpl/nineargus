@@ -795,10 +795,15 @@ pub fn set_language(
 
 /// Switches the theme at once; the change is left to save
 /// (`SettingsStore::save`) off the interface thread.
-pub fn set_theme(store: &SettingsStore, shell: &dyn ShellPort, theme: Theme) -> Unsaved {
+pub fn establecer_tema(store: &SettingsStore, shell: &dyn ShellPort, theme: Theme) -> Unsaved {
     let unsaved = store.change(move |s| s.theme = theme);
     shell.apply_theme(theme);
     unsaved
+}
+
+#[deprecated(note = "Usa establecer_tema en su lugar")]
+pub fn set_theme(store: &SettingsStore, shell: &dyn ShellPort, theme: Theme) -> Unsaved {
+    establecer_tema(store, shell, theme)
 }
 
 pub fn complete_onboarding(store: &SettingsStore, version: u32) -> Result<(), String> {
