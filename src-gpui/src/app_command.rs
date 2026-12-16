@@ -10,7 +10,7 @@ use serde_json::{Value, json};
 use crate::explorer::RestartError;
 use crate::hotkey::HotkeyError;
 use crate::settings::{
-    DesktopMonitorPatch, GraphicsAdapter, HistoryOptionsPatch, Language, Settings, SettingsView,
+    DesktopMonitorPatch, GraphicsAdapter, HistoryOptionsPatch, Idioma, Settings, SettingsView,
     TaskbarMonitorPatch, Theme, ThresholdsPatch, TrayPatch, UpdateChannel, UpdateRoute,
 };
 use crate::tasks::{TaskError, TaskOptions};
@@ -617,7 +617,7 @@ pub enum AppCommand {
         action: argus_service::ManageServiceAction,
     },
     SetLanguage {
-        language: Language,
+        language: Idioma,
     },
     SetTheme {
         theme: Theme,

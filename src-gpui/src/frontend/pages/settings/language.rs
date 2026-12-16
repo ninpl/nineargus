@@ -2,7 +2,7 @@
 //! and the interface scale and font size boxes with their spin buttons.
 use super::*;
 use crate::frontend::widgets::{ButtonExt, Tone};
-use crate::settings::Language;
+use crate::settings::Idioma;
 
 impl Desktop {
     /// The language choice (also used by the onboarding).
@@ -11,11 +11,11 @@ impl Desktop {
         id: &str,
         cx: &mut Context<Self>,
     ) -> AnyElement {
-        let languages = std::iter::once(Language::System)
+        let languages = std::iter::once(Idioma::System)
             .chain(
                 argus_core::i18n::Locale::ALL
                     .into_iter()
-                    .map(Language::Locale),
+                    .map(Idioma::Locale),
             )
             .collect::<Vec<_>>();
         let current = self.held.settings.language;
@@ -25,8 +25,8 @@ impl Desktop {
             languages
                 .iter()
                 .map(|language| match language {
-                    Language::System => label("common.languageSystem"),
-                    Language::Locale(locale) => label(&format!(
+                    Idioma::System => label("common.languageSystem"),
+                    Idioma::Locale(locale) => label(&format!(
                         "common.languageName.{}",
                         locale.tag().replace('-', "")
                     )),

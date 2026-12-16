@@ -17,7 +17,7 @@ use crate::help::Guided;
 use crate::hotkey::HotkeyError;
 use crate::native_runtime::{Host, HostEvent};
 use crate::settings::{
-    DesktopMonitorPatch, GraphicsAdapter, HostGraphicsPort, Language, Settings, SettingsView,
+    DesktopMonitorPatch, GraphicsAdapter, HostGraphicsPort, Idioma, Settings, SettingsView,
     TaskbarMonitorPatch, Theme, ThresholdsPatch, TrayPatch, Unsaved, graphics_adapter_log,
 };
 use crate::shell::hotkey::{HotkeyChange, HotkeyFinish};
@@ -77,7 +77,7 @@ pub fn manage_privileged_service(
 
 /// Switches the language at once; the change is returned to save off the
 /// interface thread ([`save_change`]).
-pub fn set_language(app: &Host, language: Language) -> (SettingsView, Unsaved) {
+pub fn set_language(app: &Host, language: Idioma) -> (SettingsView, Unsaved) {
     let unsaved =
         app_commands::set_language(app.settings(), &HostShellPort(Some(app)), language, |loc| {
             crate::catalog::set_locale(loc);

@@ -36,22 +36,25 @@ pub const DEFAULT_BACKGROUND_INTERVAL: u64 = 5000;
 /// Interface language. Saved tags remain compatible; an unknown tag keeps following the system.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(from = "String", into = "String")]
-pub enum Language {
+pub enum Idioma {
     System,
     Locale(Locale),
 }
 
-impl Default for Language {
+#[deprecated(note = "Usa Idioma en su lugar")]
+pub type Language = Idioma;
+
+impl Default for Idioma {
     fn default() -> Self {
         Self::Locale(Locale::EsEs)
     }
 }
 
-impl Language {
+impl Idioma {
     pub fn resolver_locale(self) -> Locale {
         match self {
-            Language::System => Locale::system(),
-            Language::Locale(locale) => locale,
+            Idioma::System => Locale::system(),
+            Idioma::Locale(locale) => locale,
         }
     }
 
@@ -61,17 +64,17 @@ impl Language {
     }
 }
 
-impl From<String> for Language {
+impl From<String> for Idioma {
     fn from(tag: String) -> Self {
-        Locale::from_tag(&tag).map_or(Language::System, Language::Locale)
+        Locale::from_tag(&tag).map_or(Idioma::System, Idioma::Locale)
     }
 }
 
-impl From<Language> for String {
-    fn from(language: Language) -> Self {
+impl From<Idioma> for String {
+    fn from(language: Idioma) -> Self {
         match language {
-            Language::System => "system".into(),
-            Language::Locale(locale) => locale.tag().into(),
+            Idioma::System => "system".into(),
+            Idioma::Locale(locale) => locale.tag().into(),
         }
     }
 }
@@ -227,7 +230,7 @@ pub enum UpdateRoute {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {
-    pub language: Language,
+    pub language: Idioma,
     pub theme: Theme,
     /// The onboarding version last completed or skipped; 0 before the first.
     /// The UI owns the numbering (`onboardingVersion` in resources/desktop.json).
@@ -310,7 +313,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            language: Language::default(),
+            language: Idioma::default(),
             theme: Theme::default(),
             onboarding: 0,
             seen_version: String::new(),
@@ -512,7 +515,7 @@ mod tests {
     #[test]
     fn configuracion_vacia_usa_espanol_sin_conexiones_automaticas() {
         let ajustes: Settings = serde_json::from_str("{}").unwrap();
-        assert_eq!(ajustes.language, Language::Locale(Locale::EsEs));
+        assert_eq!(ajustes.language, Idioma::Locale(Locale::EsEs));
         assert!(!ajustes.update_check);
         assert_eq!(ajustes.update_route, UpdateRoute::Direct);
         assert!(ajustes.update_proxy.is_empty());
@@ -526,7 +529,7 @@ mod tests {
             r#"{"language":"system","updateCheck":true,"updateRoute":"auto","updateProxy":"https://example.invalid/"}"#,
         )
         .unwrap();
-        assert_eq!(ajustes.language, Language::System);
+        assert_eq!(ajustes.language, Idioma::System);
         assert!(ajustes.update_check);
         assert_eq!(ajustes.update_route, UpdateRoute::Auto);
         assert_eq!(ajustes.update_proxy, "https://example.invalid/");
@@ -1405,11 +1408,11 @@ mod tests {
         let store = SettingsStore::load(path.clone());
         store.update(|s| s.onboarding = 1).unwrap();
         store
-            .update(|s| s.language = Language::Locale(Locale::EnUs))
+            .update(|s| s.language = Idioma::Locale(Locale::EnUs))
             .unwrap();
         let again = SettingsStore::load(path).get();
         assert_eq!(again.onboarding, 1);
-        assert_eq!(again.language, Language::Locale(Locale::EnUs));
+        assert_eq!(again.language, Idioma::Locale(Locale::EnUs));
         let names: Vec<String> = std::fs::read_dir(&directory)
             .unwrap()
             .map(|e| e.unwrap().file_name().into_string().unwrap())

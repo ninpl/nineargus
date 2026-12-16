@@ -17,7 +17,7 @@ pub(super) fn with_appearance_of(mut view: SettingsView, now: &Settings) -> Sett
 #[cfg(test)]
 mod tests {
     use super::with_appearance_of;
-    use crate::settings::{Language, Settings, SettingsView, Theme};
+    use crate::settings::{Idioma, Settings, SettingsView, Theme};
     use argus_core::i18n::Locale;
 
     /// An answer read before the theme and language changed lands after
@@ -27,18 +27,18 @@ mod tests {
     fn an_older_answer_keeps_the_theme_and_language_chosen_since() {
         let mut read = SettingsView::default();
         read.settings.theme = Theme::Light;
-        read.settings.language = Language::Locale(Locale::ZhCn);
+        read.settings.language = Idioma::Locale(Locale::ZhCn);
         read.settings.close_to_tray = true;
         read.autostart = true;
         let now = Settings {
             theme: Theme::Dark,
-            language: Language::Locale(Locale::EnUs),
+            language: Idioma::Locale(Locale::EnUs),
             close_to_tray: false,
             ..Settings::default()
         };
         let shown = with_appearance_of(read, &now);
         assert_eq!(shown.settings.theme, Theme::Dark);
-        assert_eq!(shown.settings.language, Language::Locale(Locale::EnUs));
+        assert_eq!(shown.settings.language, Idioma::Locale(Locale::EnUs));
         // What the answer itself told stands.
         assert!(shown.settings.close_to_tray);
         assert!(shown.autostart);

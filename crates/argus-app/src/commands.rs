@@ -41,7 +41,7 @@ use crate::sampler::{ClearHistoryError, Control, Sampler, StorageController};
 use crate::settings::transfer::{self, ImportedConfig, TransferError, TransferOp};
 use crate::settings::{
     BACKGROUND_INTERVALS, DesktopMonitorPatch, GraphicsAdapter, HistoryLeftBehind,
-    HistoryOptionsPatch, Language, Settings, SettingsStore, TaskbarMonitorPatch, Theme,
+    HistoryOptionsPatch, Idioma, Settings, SettingsStore, TaskbarMonitorPatch, Theme,
     ThresholdsPatch, TrayPatch, Unsaved,
 };
 use crate::tasks::TaskError;
@@ -774,7 +774,7 @@ pub fn reveal_in_explorer(shell: &dyn ShellPort, path: String) -> Result<(), Str
 pub fn set_language(
     store: &SettingsStore,
     shell: &dyn ShellPort,
-    language: Language,
+    language: Idioma,
     apply_catalog: impl FnOnce(Locale),
 ) -> Unsaved {
     let unsaved = store.change(move |s| s.language = language);

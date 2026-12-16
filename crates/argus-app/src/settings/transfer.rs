@@ -335,7 +335,7 @@ mod tests {
 
     use super::*;
     use crate::settings::{
-        DeskLayout, DeskStyle, GraphicsAdapter, Language, Metric, Reading, SelectedAdapter,
+        DeskLayout, DeskStyle, GraphicsAdapter, Idioma, Metric, Reading, SelectedAdapter,
         TaskbarSize, Theme, TrayIcon, UpdateChannel,
     };
 
@@ -598,7 +598,7 @@ mod tests {
     #[test]
     fn round_trip_preserves_transferable_settings_and_preferences() {
         let mut source = custom_local_settings();
-        source.language = Language::Locale(Locale::JaJp);
+        source.language = Idioma::Locale(Locale::JaJp);
         source.theme = Theme::Dark;
         source.close_to_tray = false;
         source.tray_visible = false;
