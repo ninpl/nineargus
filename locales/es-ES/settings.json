@@ -532,7 +532,7 @@
     "download": "Descargar",
     "check": "Buscar actualizaciones",
     "auto": {
-      "title": "Buscar actualizaciones automáticamente",
+      "title": "Comprobar actualizaciones automáticamente",
       "desc": "Comprueba una vez al día. Las nuevas versiones se descargan en segundo plano y se instalan solo después de la confirmación."
     },
     "whatsNew": {

@@ -1,61 +1,115 @@
-# 动画
+# Animación
 
-本页说明设置页**动画**分组的设置项：窗口过渡动画、界面动画、曲线动画、硬件加速与渲染 GPU 的默认值和作用。
+Esta página explica las transiciones, las gráficas, la aceleración y la GPU de renderizado.
 
-本分组的设置项如下：
-
-| 设置项 | 默认值 | 作用 |
+| Ajuste | Valor inicial | Función |
 | --- | --- | --- |
-| 窗口过渡动画 | 跟随 Windows 的**动画效果**设置 | 窗口显示、隐藏、最小化与还原时的淡入淡出 |
-| 界面动画 | 跟随 Windows 的**动画效果**设置 | 页面与对话框过渡、选中标记滑动、点阵动画与图标动效 |
-| 曲线动画 | 流畅；Windows 关闭了动画效果时为关闭 | 曲线的动画档位：流畅、均衡、省电、关闭 |
-| 硬件加速 | 开启 | 由 GPU 绘制界面，关闭后改由 CPU 绘制 |
-| 渲染 GPU | 自动 | 指定硬件加速使用的 GPU |
+| Transiciones de ventana | Según Windows | Animaciones al mostrar, ocultar, minimizar o restaurar |
+| Animaciones de interfaz | Según Windows | Transiciones, marcas seleccionadas e iconos |
+| Animación de gráficas | Fluida; desactivada si Windows desactiva animaciones | Nivel de movimiento de las gráficas |
+| Aceleración por hardware | Activada | GPU para dibujar la interfaz |
+| GPU de renderizado | Automática | Adaptador usado para dibujar |
 
-三项动画设置互相独立，修改后立即生效并保存；**硬件加速**与**渲染 GPU** 不改变动画设置。
+Las tres opciones de animación son independientes. Los cambios se guardan y aplican al instante.
 
-## 窗口过渡动画与界面动画
+La aceleración y la GPU no modifican las opciones de animación.
 
-**窗口过渡动画**控制 Argus 窗口显示、隐藏、最小化与还原时的淡入淡出。最大化与从最大化还原始终使用 Windows 的窗口动画。关闭后，由 Windows 或其他窗口管理软件处理窗口过渡。
+## Transiciones de ventana y animaciones de interfaz
 
-使用其他软件管理窗口动画时，可关闭**窗口过渡动画**，保留界面与曲线动画。
+**Transiciones de ventana** controla los fundidos al mostrar, ocultar, minimizar o restaurar NineArgus.
 
-**界面动画**控制页面与对话框过渡、选中标记滑动、设置项随功能开关展开与收起、关于页与引导中的点阵动画，以及图标的动效：
+Windows conserva las animaciones de maximización y restauración desde maximizado.
 
-- 指针移到按钮、导航项或设置分组上时，其图标播放一次短动效，如齿轮转动、下载箭头下移。
-- 按钮换用另一图标时，例如暂停与继续，新图标弹入。
+Al desactivar esta opción, Windows u otro gestor de ventanas controla las transiciones.
 
-## 曲线动画
+Si se usa otro gestor, se pueden desactivar las transiciones de ventana y mantener las demás animaciones.
 
-**曲线动画**分为流畅、均衡、省电、关闭四档。图表上限变化时的过渡与上限标签的淡入也随此设置，关闭时直接切换。各档的区别与开销见[曲线动画](../../design/charts.md)。
+**Animaciones de interfaz** controla los cambios de página, los diálogos y las marcas de selección.
 
-## 硬件加速
+También controla la apertura de opciones y los efectos de puntos e iconos.
 
-检测到驱动为 Argus 启用了 NVIDIA Smooth Motion（AI 插帧）时，Argus 会先在独立进程中测试所选显卡。测试通过后，窗口使用实色背景，继续由 NVIDIA 显卡绘制。驱动决定是否生成中间帧。
+- Los iconos de botones, navegación y grupos reproducen un efecto breve al señalarlos.
+- Al cambiar un icono, como Pausa por Continuar, el nuevo icono aparece con una animación.
 
-测试失败或超时时，Argus 会尝试其他可用显卡，最后使用 CPU 绘制。Argus 保留原有的渲染设置，整个过程无需更改 NVIDIA App 设置。
+## Animación de gráficas
 
-若上次启动在界面绘制期间异常中断，Argus 下次启动时会临时使用 CPU 绘制界面，保留已保存的硬件加速和渲染 GPU 设置。再次启动时恢复原设置。
+La animación de gráficas ofrece cuatro niveles: Fluida, Equilibrada, Ahorro de energía y Desactivada.
 
-**硬件加速**开启时由 GPU 绘制界面。关闭后，Windows 自带的软件渲染器 WARP 使用 CPU 绘制界面，包括托盘悬停卡片与快捷面板。切换后立即生效，无需重新启动。
+El ajuste también controla la transición al cambiar la escala y la aparición de su etiqueta.
 
-GPU 满载时，如 Argus 界面卡顿，或需为游戏、渲染、训练等任务减少界面绘制对 GPU 的占用，可尝试关闭硬件加速。软件渲染通常会增加 CPU 占用，可同时调低**曲线动画**。
+Desactivarla aplica los cambios de inmediato. Consulte [Animación de gráficas](../../design/charts.md).
 
-Windows 仍负责把窗口画面合成到屏幕上，因此使用软件渲染时仍可能看到 GPU 占用。滚动的曲线也可由 Windows 合成，CPU 主要在采样更新时重绘曲线。
+## Aceleración por hardware
 
-两种模式下，主窗口最小化或隐藏到托盘时都停止绘制。已开启的桌面监控和任务栏监控继续更新。
+NineArgus puede probar el adaptador y pasar al renderizado por software si falla.
 
-未检测到可用 GPU 的电脑始终由 CPU 绘制，此开关不改变绘制方式。
+### Prueba y recuperación
 
-## 渲染 GPU
+Si el controlador activa NVIDIA Smooth Motion para NineArgus, se comprueba la GPU en otro proceso.
 
-装有多块显卡的电脑（如混合显卡笔记本或多显卡台式机）可通过**渲染 GPU** 指定绘制界面的显卡。切换后立即生效，无需重新启动。关闭**硬件加速**时此项收起，所选显卡保留，重新开启后恢复。
+Si la prueba funciona, la ventana usa fondo sólido y continúa dibujándose con la GPU NVIDIA.
 
-进入设置页或重新展开显卡列表时，Argus 会重新列出当前可用的显卡。运行期间接入的显卡可在此时选用。
+El controlador decide si genera fotogramas intermedios.
 
-各选项的行为如下：
+Si la prueba falla o supera el tiempo límite, NineArgus prueba otros adaptadores y termina usando la CPU.
 
-- **自动**：跟随 Windows 的适配器顺序与系统图形设置。
-- **指定显卡**：固定使用所选显卡绘制界面，不受休眠唤醒或外接显示器插拔导致的默认顺序变化影响。
+La configuración de renderizado se conserva. No es necesario cambiar los ajustes de NVIDIA App.
 
-混合显卡笔记本上指定集成显卡可避免界面绘制占用独立显卡；指定独立显卡可在外接独显直连显示器等场景下保持固定显卡绘制。所选显卡已断开或不可用时，列表显示“不可用”，并自动换用其他可用显卡。关闭**硬件加速**期间此设置暂不生效，所选显卡仍会保留，重新开启后恢复使用。
+Si el último inicio se interrumpió mientras dibujaba la interfaz, el siguiente inicio usa la CPU temporalmente.
+
+Los ajustes guardados de aceleración y GPU se restauran en el inicio posterior.
+
+### Renderizado por software
+
+Con la aceleración activada, la GPU dibuja la interfaz. Al desactivarla, WARP usa la CPU.
+
+Esto incluye las tarjetas de la bandeja y el panel rápido. El cambio se aplica sin reiniciar.
+
+Si la GPU está al máximo y la interfaz se ralentiza, se puede probar el modo por software.
+
+También puede reducir el uso de GPU durante juegos, renderizado o entrenamiento.
+
+El renderizado por software suele aumentar el uso de CPU. Reducir la animación de gráficas puede ayudar.
+
+### Composición y monitores
+
+Windows sigue componiendo la imagen final de la ventana y puede usar la GPU.
+
+Las gráficas en movimiento también pueden componerse en Windows. La CPU las vuelve a dibujar al actualizar muestras.
+
+La ventana deja de dibujarse al minimizarla u ocultarla en la bandeja.
+
+Los monitores de escritorio y de la barra de tareas siguen actualizándose.
+
+En equipos sin una GPU disponible, la CPU dibuja siempre. El interruptor no cambia ese modo.
+
+<a id="硬件加速"></a>
+
+## GPU de renderizado
+
+En equipos con varias GPU, **GPU de renderizado** permite elegir qué adaptador dibuja la interfaz.
+
+### Seleccionar un adaptador
+
+El cambio se aplica al instante. Si se desactiva la aceleración, el ajuste se oculta y conserva la selección.
+
+Al volver a activarla, se restaura la GPU seleccionada.
+
+Al abrir la página o desplegar de nuevo la lista, NineArgus vuelve a detectar los adaptadores disponibles.
+
+Las GPU conectadas mientras la aplicación está abierta se pueden elegir tras actualizar la lista.
+
+Las opciones son:
+
+- **Automática**: sigue el orden de Windows y la configuración gráfica del sistema.
+- **GPU específica**: mantiene el adaptador elegido aunque cambie el orden por suspensión o pantallas externas.
+
+### Desconexión de la GPU
+
+En portátiles híbridos, elegir la GPU integrada puede evitar que la interfaz active la GPU discreta.
+
+Elegir la GPU discreta puede mantenerla activa con pantallas conectadas directamente a ella.
+
+Si la GPU elegida se desconecta o no está disponible, se marca como tal y se usa otra GPU.
+
+La selección se conserva mientras la aceleración está desactivada y vuelve a usarse al reactivarla.

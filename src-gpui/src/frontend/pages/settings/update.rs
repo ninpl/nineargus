@@ -273,6 +273,12 @@ impl Desktop {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        if !argus_app::config::manifest()["updater"]["enabled"]
+            .as_bool()
+            .unwrap_or(true)
+        {
+            return;
+        }
         let auto = self.toggle(
             "update-auto",
             label("settings.update.auto.title"),

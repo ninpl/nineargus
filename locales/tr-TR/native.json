@@ -95,7 +95,8 @@
     "noDataFolder": "İndirilen güncellemelerin klasörü bulunamadı",
     "saveFailed": "İndirilen güncelleme kaydedilemedi: {error}",
     "keptChanged": "İndirilen güncelleme değiştirildi veya kaldırıldı; yeniden indirilecek.",
-    "cancelled": "Yönetici izni reddedildi; güncelleme yüklenmedi."
+    "cancelled": "Yönetici izni reddedildi; güncelleme yüklenmedi.",
+    "disabled": "Bu kişisel derlemede yerleşik güncelleyici devre dışı."
   },
   "core": {
     "connections": {

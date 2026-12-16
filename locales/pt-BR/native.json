@@ -96,7 +96,8 @@
     "noDataFolder": "Não foi possível encontrar a pasta para atualizações baixadas",
     "saveFailed": "Não foi possível salvar a atualização baixada: {error}",
     "keptChanged": "O pacote de atualização baixado foi modificado ou removido; ele será baixado novamente.",
-    "cancelled": "A autorização de administrador foi cancelada; a atualização não foi instalada."
+    "cancelled": "A autorização de administrador foi cancelada; a atualização não foi instalada.",
+    "disabled": "O atualizador integrado está desativado nesta versão pessoal."
   },
   "core": {
     "connections": {

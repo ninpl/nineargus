@@ -1,6 +1,6 @@
 # Generates, validates, and submits official WinGet manifests (schema 1.28.0)
 # to microsoft/winget-pkgs for a published stable release.
-name: Publish to WinGet
+name: Publicar en WinGet
 
 on:
   workflow_dispatch:
@@ -33,7 +33,8 @@ concurrency:
 
 jobs:
   winget:
-    name: Submit WinGet manifest
+    name: Enviar manifiesto a WinGet
+    if: github.repository == 'Ray-lea/Argus'
     runs-on: windows-latest
     timeout-minutes: 15
     defaults:

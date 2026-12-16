@@ -92,7 +92,8 @@
     "noDataFolder": "找不到儲存更新的資料夾",
     "saveFailed": "無法儲存下載的更新：{error}",
     "keptChanged": "已下載的更新套件已被修改或刪除，將重新下載。",
-    "cancelled": "已取消系統管理員授權，未安裝更新。"
+    "cancelled": "已取消系統管理員授權，未安裝更新。",
+    "disabled": "此個人版本未啟用內建更新程式。"
   },
   "core": {
     "connections": {

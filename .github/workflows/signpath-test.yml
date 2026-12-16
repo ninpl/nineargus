@@ -1,5 +1,5 @@
 # Test certificates only. This workflow does not publish releases or updates.
-name: SignPath test signing
+name: Probar firmas de SignPath
 
 on:
   workflow_dispatch:
@@ -19,7 +19,8 @@ env:
 
 jobs:
   sign:
-    name: Build, test-sign and verify
+    name: Compilar, firmar para pruebas y verificar
+    if: github.repository == 'Ray-lea/Argus'
     runs-on: windows-latest
     timeout-minutes: 90
     defaults:

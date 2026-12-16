@@ -1,4 +1,20 @@
-# 隐私策略 / Privacy policy
+# Privacidad de NineArgus
+
+## Español
+
+NineArgus es una adaptación personal de Argus. Esta sección describe las diferencias de esta copia; las secciones posteriores conservan la política del proyecto original como referencia.
+
+- Las nuevas configuraciones usan español, no seleccionan proxy y mantienen desactivada la comprobación automática. El acceso de IA y los sensores de kernel también empiezan desactivados.
+- Las preferencias guardadas explícitamente se conservan. Estos valores iniciales no constituyen un cortafuegos ni impiden activar funciones de red desde los ajustes.
+- El actualizador está desactivado por completo en esta versión. No consulta servidores, no descarga paquetes y no restaura instaladores pendientes.
+- Los procesos, el rendimiento, el historial y los registros se procesan y guardan localmente. El historial permanece habilitado; puede desactivarse desde los ajustes.
+- Al habilitar acceso de IA, otros programas autorizados del mismo usuario de Windows pueden consultar información. El cliente de IA puede enviarla a servicios externos.
+- Abrir enlaces externos, instalar PawnIO o compartir archivos puede transmitir información a terceros. Los registros deben revisarse antes de compartirlos.
+- El README de NineArgus usa imágenes locales, sin insignias ni imágenes de seguimiento alojadas por terceros.
+
+El repositorio de NineArgus es público. El código publicado y el historial de Git son visibles para cualquiera. Los registros del equipo no se publican automáticamente. Esta aplicación tampoco impide el acceso de administradores del equipo o programas que ya se ejecuten con los permisos del usuario.
+
+## Política original de Argus
 
 [简体中文](#简体中文) · [English](#english)
 

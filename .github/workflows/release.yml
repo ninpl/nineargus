@@ -1,5 +1,5 @@
 # Publishes a GitHub release for a version tag created by `pnpm release`.
-name: Release
+name: Publicar versión
 
 on:
   push:
@@ -14,7 +14,9 @@ concurrency:
 
 jobs:
   verify:
-    name: Verify tag
+    name: Verificar etiqueta
+    # This upstream publication workflow only runs in the source repository.
+    if: github.repository == 'Ray-lea/Argus'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -35,10 +37,12 @@ jobs:
           }
 
   check:
+    if: github.repository == 'Ray-lea/Argus'
     needs: verify
     uses: ./.github/workflows/check.yml
 
   build:
+    if: github.repository == 'Ray-lea/Argus'
     name: Build (${{ matrix.arch }})
     needs: check
     strategy:
@@ -186,6 +190,7 @@ jobs:
   # The release files and the update manifest, made once for the checks
   # below and the release itself.
   manifest:
+    if: github.repository == 'Ray-lea/Argus'
     name: Update manifest
     needs: build
     runs-on: ubuntu-latest
@@ -235,6 +240,7 @@ jobs:
   # check) must accept this release before it goes out, each on its own
   # architecture.
   accept:
+    if: github.repository == 'Ray-lea/Argus'
     name: Updaters accept the release (${{ matrix.arch }})
     needs: manifest
     strategy:
@@ -267,6 +273,7 @@ jobs:
         run: node scripts/update-acceptance.mjs "$VERSION" "${{ matrix.arch }}" publication/manifest.json publication/assets
 
   publish:
+    if: github.repository == 'Ray-lea/Argus'
     name: Publish release
     needs: accept
     # Stable releases and prereleases share beta.json. Keep every pending tag;
@@ -322,7 +329,7 @@ jobs:
 
   website:
     needs: publish
-    if: ${{ vars.ARGUS_WEBSITE_DEPLOY == 'true' }}
+    if: ${{ github.repository == 'Ray-lea/Argus' && vars.ARGUS_WEBSITE_DEPLOY == 'true' }}
     uses: ./.github/workflows/website.yml
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

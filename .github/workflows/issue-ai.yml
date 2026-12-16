@@ -2,7 +2,7 @@
 # Issue numbers come from the event file and issue text comes from the API.
 # The model has no tools. Only the separate apply step writes to GitHub,
 # using the workflow token without access to the OpenAI secret.
-name: Issue AI
+name: Clasificar incidencias con IA
 
 on:
   issues:
@@ -23,6 +23,7 @@ concurrency:
 jobs:
   triage:
     if: >-
+      github.repository == 'Ray-lea/Argus' &&
       (vars.ISSUE_AI_MODE == 'dry' || vars.ISSUE_AI_MODE == 'live') && (
         github.event_name == 'workflow_dispatch' || (
           github.event_name == 'issues' &&

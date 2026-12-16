@@ -1,42 +1,100 @@
-# 设置
+# Ajustes
 
-本页介绍设置页的布局与通用行为。各分组的设置项、取值、默认值与作用分别在子页面中说明，**权限**分组中的内核传感器与系统任务管理器替换也各有一页。
+Esta página explica la organización de los ajustes y sus opciones generales.
 
-设置页左侧列出各分组的完整名称，宽度随界面语言和字号调整，列表最上方提供搜索框，可输入关键词实时筛选当前页面的设置项（按 Ctrl+F 可直接定位到搜索框，按 Esc 清除搜索）。列表跟随滚动标出当前位置，单击分组可直接跳转。窗口较宽时，设置内容随窗口适当加宽，最宽 960 px，其余空间留在两侧；窗口较窄时，设置内容占满可用宽度。
+Cada grupo se detalla en su página. Los sensores de kernel y la sustitución del Administrador de tareas tienen guías propias.
+
+La columna izquierda muestra los grupos y un buscador. Se pueden filtrar los ajustes mientras se escribe.
+
+Ctrl+F lleva el foco al buscador; Esc borra la búsqueda. Al seleccionar un grupo, la página salta a esa sección.
+
+En ventanas anchas, el contenido crece hasta 960 px. En ventanas estrechas, ocupa todo el espacio disponible.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="../images/guide/settings-dark.png">
-<img src="../images/guide/settings-light.png" alt="设置页：左侧列出语言与外观、启动与后台、快捷键、权限、动画、数据与历史、AI 访问、规则与更新等分组，右侧显示语言与外观分组的界面语言、主题、导航栏位置等设置项">
+<img src="../images/guide/settings-light.png" alt="Página de ajustes: grupos en la columna izquierda y opciones de idioma y apariencia a la derecha">
 </picture>
 
-功能关闭时，仅在功能开启时生效的设置项收起，分组中只保留开关，例如关闭 **AI 访问**时收起访问状态与添加方式，关闭**记录历史**时收起记录内容，关闭**硬件加速**时收起渲染 GPU。开启后，收起的设置项依次展开：高度逐渐增加，内容随之淡入并下移到位；关闭时一同收起。视野上方的内容因此变高或变矮时，例如开启任务栏监控后托盘分组中新增一行说明，页面保持当前位置。搜索时，收起的设置项照常列出。关闭**界面动画**后直接显示或隐藏，不播放过渡。
+## Organización y comportamiento
 
-进程、服务、启动项和连接列表分别记住排序列及方向；视图、常用筛选、导航栏、刷新间隔等偏好也随配置保存。
+Los ajustes que dependen de una función se ocultan cuando esta se desactiva.
 
-启动时设置文件持续被占用，Argus 会保留原文件，以默认值运行。解除占用后重新启动即可恢复设置。暂停的功能与等待时间见[已知问题](../known-issues.md)。
+**Acceso de IA** oculta sus opciones al desactivarse. **Registrar historial** oculta las opciones de grabación.
 
-## 内核传感器
+**Aceleración por hardware** oculta el selector de GPU cuando está desactivada.
 
-**权限**分组的**内核传感器**开关默认关闭，仅在 x64 系统上提供；手动开启时，Argus 按需下载并安装 PawnIO 驱动，用于读取处理器、主板与部分核显的内部传感器。开启前的准备、PawnIO 的安装与升级、故障处理与关闭方法见[内核传感器](settings/kernel-sensors.md)。
+### Transiciones y búsqueda
 
-## AI 访问
+Al activarlas, las opciones aparecen con una transición. La página conserva su posición cuando cambia la altura del contenido.
 
-**AI 访问**分组的**允许 AI 客户端访问**开关默认关闭。开启后，本机同一 Windows 用户的 AI 客户端可通过 MCP 只读查询进程、性能、历史记录、服务与启动项，不能结束进程或更改设置。可执行命令或编辑文件的 AI 客户端收到**复制指令**复制的一句指令后，可自行完成配置。客户端配置、可查询与不提供的数据见[AI 访问](settings/ai-access.md)。
+La búsqueda también muestra ajustes ocultos temporalmente. Al desactivar **Animaciones de interfaz**, los cambios aparecen sin transición.
 
-## 更新
+### Guardado y recuperación
 
-Argus 从 GitHub Releases 获取新版本，也可经官方镜像或加速代理下载，仅安装签名与版本号校验通过的软件包。自动检查、通知、更新通道与下载线路等设置项见[更新](settings/updates.md)，代理的隐私提示与签名校验见[加速代理与签名校验](settings/updates.md#加速代理与签名校验)。
+Las listas de procesos, servicios, aplicaciones de inicio y conexiones recuerdan su ordenación.
 
-## 导入与导出
+También se guardan las vistas, los filtros frecuentes, la navegación y el intervalo de actualización.
 
-**设置 → 导入与导出**的**配置文件**卡片可将设置与界面偏好保存为 `.json` 文件，在另一台电脑或重新安装后导入。单击**导出**并选择保存位置即可导出，文件包含改动过的设置、监控与托盘选项、进程规则，以及列宽、排序、筛选、导航栏、缩放与字体等界面偏好。
+Si otro programa mantiene abierto el archivo de ajustes, NineArgus conserva el archivo y usa los valores predeterminados.
 
-下列与本机、当前安装或隐私相关的项不会导出，导入时保留本机现有的值：
+Cuando se libere el archivo, se pueden recuperar los ajustes al reiniciar. Consulte [Problemas conocidos](../known-issues.md).
 
-- 历史记录数据与历史记录文件夹
-- **登录 Windows 时启动**、管理员运行与内核传感器
-- **允许 AI 客户端访问**
-- **硬件加速**与**渲染 GPU**
-- 主窗口与桌面监控在屏幕上的位置
+## Sensores de kernel
 
-单击**导入**并选择配置文件后，Argus 校验文件并显示其导出版本与时间。单击**导入并重新启动**后，当前设置与界面偏好整体替换为文件中的配置，文件中未记录的设置恢复默认值，随后 Argus 重新启动以应用新配置。超过 4 MiB 的文件、其他程序的文件和由较新版本 Argus 导出的配置文件无法导入。
+El ajuste **Sensores de kernel** del grupo **Permisos** empieza desactivado y solo está disponible en x64.
+
+Al activarlo, NineArgus instala PawnIO para leer sensores internos del procesador, la placa y algunas GPU integradas.
+
+La guía de [sensores de kernel](settings/kernel-sensors.md) explica los requisitos, la instalación, las actualizaciones y la solución de problemas.
+
+<a id="内核传感器"></a>
+
+## Acceso de IA
+
+El ajuste **Permitir acceso a clientes de IA** empieza desactivado.
+
+Clientes de IA del mismo usuario de Windows pueden consultar procesos, rendimiento, historial, servicios e inicio mediante MCP.
+
+El acceso es de solo lectura. No permite finalizar procesos ni cambiar ajustes.
+
+**Copiar instrucciones** facilita la configuración del cliente.
+
+La guía de [acceso de IA](settings/ai-access.md) detalla los clientes y datos disponibles.
+
+<a id="AI 访问"></a>
+
+## Actualizaciones
+
+El actualizador integrado está desactivado en NineArgus. No comprueba versiones, no descarga paquetes y no instala actualizaciones.
+
+La guía de [actualizaciones](settings/updates.md) explica las opciones de esta bifurcación y los avisos que continúan disponibles.
+
+<a id="更新"></a>
+
+## Importar y exportar
+
+**Configuración → Importar y exportar → Archivo de configuración** guarda los ajustes en un archivo `.json`.
+
+### Contenido del archivo
+
+El archivo incluye los ajustes modificados, las opciones de monitor y bandeja y las reglas de procesos.
+
+También incluye preferencias de columnas, ordenación, filtros, navegación, escala y fuentes.
+
+Estos datos locales o sensibles no se exportan. Al importar, se conservan los valores del equipo:
+
+- Historial y carpeta del historial.
+- Inicio de sesión, ejecución como administrador y sensores de kernel.
+- Acceso de clientes de IA.
+- Aceleración por hardware y GPU de renderizado.
+- Posición de la ventana y del monitor de escritorio.
+
+### Importar una configuración
+
+Al seleccionar **Importar**, NineArgus valida el archivo y muestra la versión y la fecha de exportación.
+
+**Importar y reiniciar** reemplaza los ajustes actuales. Los valores ausentes vuelven a sus valores predeterminados.
+
+No se aceptan archivos de más de 4 MiB, formatos ajenos ni archivos exportados por una versión posterior.
+
+<a id="导入与导出"></a>

@@ -7,7 +7,7 @@
 # main has not changed since the last successful nightly, only the security
 # audits, the external link check, and issue triage run. What each job covers:
 # docs/development/release.md#nightly.
-name: Nightly
+name: Pruebas nocturnas de Argus
 
 on:
   schedule:
@@ -33,7 +33,8 @@ env:
 
 jobs:
   changes:
-    name: Changes since the last nightly
+    name: Cambios desde la última comprobación nocturna
+    if: github.repository == 'Ray-lea/Argus'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -61,7 +62,7 @@ jobs:
 
   # New advisories appear without any change here; check.yml audits otherwise.
   audit:
-    name: Security audits
+    name: Auditorías de seguridad
     needs: changes
     if: needs.changes.outputs.changed != 'true'
     runs-on: ubuntu-latest
@@ -76,9 +77,9 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 12.29.0
-      - name: npm security audit
+      - name: Auditar dependencias de Node.js
         run: pnpm audit --audit-level low
-      - name: Rust security audit
+      - name: Auditar dependencias de Rust
         run: |
           cargo install cargo-audit --version 0.23.0 --locked
           cargo audit
@@ -86,7 +87,8 @@ jobs:
   # External sites change without any change here: every night, whatever
   # `changes` says. Links inside the repository are pnpm docs:lint's.
   links:
-    name: External links
+    name: Enlaces externos
+    if: github.repository == 'Ray-lea/Argus'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -112,7 +114,8 @@ jobs:
   # Issue timeouts, old-thread locking, and Monday's digest
   # advance on wall-clock time, so they run every night even without new commits.
   triage:
-    name: Issue triage
+    name: Clasificación de incidencias
+    if: github.repository == 'Ray-lea/Argus'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -143,7 +146,7 @@ jobs:
       retention-days: 7
 
   upgrade:
-    name: Upgrade from the latest release
+    name: Actualizar desde la última versión
     needs: package
     runs-on: windows-latest
     timeout-minutes: 30
@@ -179,7 +182,7 @@ jobs:
 
   # windows-2022 is the generation of Windows 10 (build 20348, before 24H2).
   privileged:
-    name: Service and Task Manager replacement (${{ matrix.runner }})
+    name: Servicio y sustitución del Administrador de tareas (${{ matrix.runner }})
     needs: package
     strategy:
       fail-fast: false
@@ -223,7 +226,7 @@ jobs:
           retention-days: 7
 
   live:
-    name: Live tests (${{ matrix.runner }})
+    name: Pruebas en Windows (${{ matrix.runner }})
     needs: changes
     if: needs.changes.outputs.changed == 'true'
     strategy:
@@ -267,7 +270,7 @@ jobs:
 
   # Release builds already compile for ARM64; this runs the tests there.
   arm64:
-    name: Tests on ARM64
+    name: Pruebas en ARM64
     needs: changes
     if: needs.changes.outputs.changed == 'true'
     runs-on: windows-11-arm
@@ -292,7 +295,7 @@ jobs:
   # Software rendering (no GPU) and other fonts: captures compare only with
   # the same runner's, never with ones taken on a development machine.
   ui:
-    name: Interface checks (${{ matrix.runner }})
+    name: Comprobación de interfaz (${{ matrix.runner }})
     needs: changes
     if: needs.changes.outputs.changed == 'true'
     strategy:
@@ -361,9 +364,9 @@ jobs:
           retention-days: 7
 
   summary:
-    name: Summary
+    name: Resumen
     needs: [changes, check, audit, links, triage, package, upgrade, privileged, live, arm64, ui]
-    if: always()
+    if: always() && github.repository == 'Ray-lea/Argus'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

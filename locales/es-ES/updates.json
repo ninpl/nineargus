@@ -1,14 +1,14 @@
 {
-  "updated": "Argus se ha actualizado a {version}.",
+  "updated": "NineArgus se ha actualizado a {version}.",
   "whatsNew": "Novedades",
-  "readyToast": "Argus {version} está listo para instalar",
-  "availableToast": "Argus {version} está disponible",
+  "readyToast": "NineArgus {version} está listo para instalar",
+  "availableToast": "NineArgus {version} está disponible",
   "view": "Ver",
   "openDialog": "Ver novedades",
   "button": {
-    "title": "Argus {version} está listo. Haga clic para ver las novedades e instalarlo.",
-    "availableTitle": "Argus {version} está disponible. Haga clic para ver las novedades",
-    "downloadingTitle": "Descargando Argus {version}. Podrá instalarse al terminar. Haga clic para ver las novedades"
+    "title": "NineArgus {version} está listo. Haga clic para ver las novedades e instalarlo.",
+    "availableTitle": "NineArgus {version} está disponible. Haga clic para ver las novedades",
+    "downloadingTitle": "Descargando NineArgus {version}. Podrá instalarse al terminar. Haga clic para ver las novedades"
   },
   "badge": {
     "ready": "Instalar {version}",
@@ -19,11 +19,11 @@
     "dismiss": "No volver a avisar de esta versión"
   },
   "dialog": {
-    "ready": "Argus {version} está listo",
-    "available": "Argus {version} está disponible",
-    "downloading": "Descargando Argus {version}",
+    "ready": "NineArgus {version} está listo",
+    "available": "NineArgus {version} está disponible",
+    "downloading": "Descargando NineArgus {version}",
     "installing": "Iniciando el instalador",
-    "installed": "Novedades de Argus {version}",
+    "installed": "Novedades de NineArgus {version}",
     "current": "Versión actual",
     "previous": "Antes de la actualización",
     "next": "Nueva versión",

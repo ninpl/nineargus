@@ -33,14 +33,19 @@ pub const DEFAULT_HOTKEY: &str = "Ctrl+Alt+Escape";
 pub const BACKGROUND_INTERVALS: [u64; 6] = [500, 1000, 2000, 5000, 10_000, 30_000];
 pub const DEFAULT_BACKGROUND_INTERVAL: u64 = 5000;
 
-/// The UI language: a locale, or the Windows display language. Stored as the
-/// tag; one this version does not know (from a newer Argus) reads as `System`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+/// Idioma de la interfaz. Las etiquetas guardadas siguen siendo compatibles;
+/// una etiqueta desconocida conserva el comportamiento de seguir al sistema.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(from = "String", into = "String")]
 pub enum Language {
-    #[default]
     System,
     Locale(Locale),
+}
+
+impl Default for Language {
+    fn default() -> Self {
+        Self::Locale(Locale::EsEs)
+    }
 }
 
 impl Language {
@@ -205,8 +210,8 @@ pub enum UpdateChannel {
 #[serde(rename_all = "camelCase")]
 pub enum UpdateRoute {
     /// GitHub first, then the proxies.
-    #[default]
     Auto,
+    #[default]
     Direct,
     /// Only the chosen proxy.
     Proxy,
@@ -328,11 +333,11 @@ impl Default for Settings {
             kernel_sensors: false,
             sensor_setup_pending: false,
             ai_access: false,
-            update_check: true,
+            update_check: false,
             update_notify: true,
             update_channel: UpdateChannel::default(),
             update_route: UpdateRoute::default(),
-            update_proxy: crate::config::PROXY_PRESETS[0].into(),
+            update_proxy: String::new(),
             whats_new: true,
             hardware_acceleration: true,
             graphics_adapter: GraphicsAdapter::default(),
@@ -499,6 +504,33 @@ fn lenient_hotkey<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::E
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn configuracion_vacia_usa_espanol_sin_conexiones_automaticas() {
+        let ajustes: Settings = serde_json::from_str("{}").unwrap();
+        assert_eq!(ajustes.language, Language::Locale(Locale::EsEs));
+        assert!(!ajustes.update_check);
+        assert_eq!(ajustes.update_route, UpdateRoute::Direct);
+        assert!(ajustes.update_proxy.is_empty());
+        assert!(!ajustes.ai_access);
+        assert!(!ajustes.kernel_sensors);
+    }
+
+    #[test]
+    fn preferencias_explicitas_anteriores_conservan_su_significado() {
+        let ajustes: Settings = serde_json::from_str(
+            r#"{"language":"system","updateCheck":true,"updateRoute":"auto","updateProxy":"https://example.invalid/"}"#,
+        )
+        .unwrap();
+        assert_eq!(ajustes.language, Language::System);
+        assert!(ajustes.update_check);
+        assert_eq!(ajustes.update_route, UpdateRoute::Auto);
+        assert_eq!(ajustes.update_proxy, "https://example.invalid/");
+        let guardado = serde_json::to_value(&ajustes).unwrap();
+        assert_eq!(guardado["language"], "system");
+        assert_eq!(guardado["updateCheck"], true);
+        assert_eq!(guardado["updateRoute"], "auto");
+    }
 
     #[test]
     fn failed_save_does_not_enable_kernel_sensors_in_memory() {
@@ -1324,6 +1356,8 @@ mod tests {
             file,
             serde_json::json!({
                 "theme": "dark", "onboarding": 1, "seenVersion": "0.6.0", "trayInterval": 30000,
+                "language": "system", "updateCheck": true, "updateRoute": "auto",
+                "updateProxy": crate::config::PROXY_PRESETS[0],
                 "historyKeepDays": null,
                 "desktopMonitor": {"locked": true},
                 "taskbarMonitor": {"style": "figures"},

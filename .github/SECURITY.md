@@ -1,37 +1,46 @@
-# 安全策略
+# Política de seguridad de NineArgus
 
-## 支持的版本
+## Uso personal
 
-安全修复只发布在最新的稳定版本中。测试版通道的预发布版本会同步收到修复，旧版本不再单独更新。
+NineArgus es una adaptación personal en un repositorio público. El código, los commits y los archivos subidos son visibles para cualquiera. No se deben incluir credenciales, claves privadas, datos del equipo ni registros de diagnóstico sin revisar.
 
-## 报告漏洞
+## Información sensible
 
-安全漏洞可通过以下任一渠道私下报告。
+Los informes de fallos deben conservarse localmente. Antes de compartirlos, deben eliminarse rutas personales, nombres de usuario, líneas de comandos, direcciones de red, credenciales y contenido de archivos. No deben enviarse automáticamente al proyecto original ni publicarse como incidencias.
 
-- [GitHub 私密漏洞报告](https://github.com/Ray-lea/Argus/security/advisories/new)
-- [security@argustask.com](mailto:security@argustask.com)
+## Límites actuales
 
-报告请尽量包含以下信息。
+Las configuraciones nuevas usan español y no comprueban actualizaciones automáticamente. El actualizador integrado está desactivado por completo, incluidos los paquetes pendientes. El acceso de IA y los sensores de kernel empiezan desactivados. Los enlaces externos y la instalación opcional de PawnIO pueden conectar con terceros; véase [privacidad](../PRIVACY.md#español).
 
-- 受影响的 Argus 版本与 Windows 版本（`winver` 显示的版本号）；
-- 攻击者需要具备的条件，例如本机标准用户、另一个 Windows 账户、低完整性级别进程；
-- 复现步骤或概念验证代码；
-- 可能造成的影响。
+Los flujos heredados de publicación, despliegue web, WinGet, ejecución nocturna y clasificación de incidencias se restringen al repositorio original. La comprobación de código sigue disponible. Esto no sustituye los permisos del repositorio ni los controles del equipo.
 
-收到报告后会尽快确认并评估。修复发布前请保持保密；修复发布后，会在安全公告中致谢报告者（如报告者希望署名）。
+## Versiones compatibles
 
-## 重点关注的范围
+NineArgus aún no publica binarios propios. Los cambios se mantienen en el repositorio público; no se ofrecen correcciones para versiones antiguas.
 
-以下组件跨越权限边界，相关报告会优先处理：
+## Informar de una vulnerabilidad
 
-- **特权服务**（`crates/argus-service`）：以 LocalSystem 身份运行，通过本机命名管道为一个已授权的 Windows 账户执行固定的管理操作。任何让未授权账户、低完整性级别进程或其他程序借此获得更高权限、执行任意代码或写入任意文件的问题都属于漏洞。
-- **系统任务管理器替换**（`crates/argus-service/src/taskmgr`）：通过映像劫持（IFEO）的 Debugger 值接管 `taskmgr.exe` 的启动入口，并在受保护目录中安装启动器与恢复程序。
-- **管理员维护助手**：特权服务与任务管理器替换在安装、更新、卸载时以管理员权限运行的助手程序。
-- **应用内更新**：安装包必须带有与内置公钥匹配的签名，并且签名中的版本号与更新清单一致。能够绕过这一校验的问题属于漏洞。
-- **安装与卸载程序**（`packaging/windows/installer-hooks.nsh`）。
+Para un fallo de seguridad, use un [aviso privado de GitHub](https://github.com/ninpl/nineargus/security/advisories/new). No incluya detalles sensibles en una incidencia pública.
 
-## 不在范围内
+Incluya la revisión o versión afectada, la versión de Windows, los requisitos del ataque, los pasos de reproducción y el impacto posible.
 
-- 需要已经拥有管理员权限或物理访问权限才能实施的攻击。
-- 已授权账户通过特权服务执行设计范围内的管理操作（例如结束进程、控制服务）。授权的范围与边界见[特权服务](/docs/architecture/privileged-service.md)。
-- 第三方 GitHub 加速代理的可用性与隐私问题；代理无法篡改经签名校验的更新，相关说明见[加速代理与签名校验](/docs/guide/settings/updates.md#加速代理与签名校验)。
+Mantenga la información privada hasta coordinar una solución. No se garantiza un plazo de respuesta ni una publicación de avisos.
+
+## Componentes sensibles
+
+Estos componentes atraviesan límites de seguridad y merecen atención especial:
+
+- **Servicio privilegiado** (`crates/argus-service`): ejecuta operaciones administrativas autorizadas mediante una canalización local.
+- **Sustitución del Administrador de tareas** (`crates/argus-service/src/taskmgr`): modifica la entrada IFEO de `taskmgr.exe` e instala un lanzador y una herramienta de recuperación.
+- **Asistentes elevados**: realizan tareas de instalación, mantenimiento y desinstalación con autorización de administrador.
+- **Sensores de hardware**: PawnIO es un controlador opcional que requiere autorización explícita.
+- **Actualizador heredado**: está desactivado en NineArgus. Si se vuelve a habilitar, debe conservar la verificación de firma y de versión.
+- **Instalador y desinstalador** (`packaging/windows/installer-hooks.nsh`).
+
+Se considera vulnerabilidad que un usuario no autorizado o un proceso de baja integridad eluda permisos, ejecute código arbitrario o escriba archivos sin autorización.
+
+## Fuera del alcance
+
+- Ataques que requieren acceso físico o permisos de administrador previos.
+- Operaciones previstas del servicio realizadas por una cuenta autorizada, como finalizar procesos o controlar servicios.
+- Disponibilidad y privacidad de servicios de terceros abiertos expresamente por el usuario.

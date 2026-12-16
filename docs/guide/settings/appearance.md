@@ -1,98 +1,136 @@
-# 语言与外观
+# Idioma y apariencia
 
-本页说明设置页**语言与外观**分组的内容：界面语言与区域格式、主题与窗口背景、导航栏位置、界面缩放与字体大小、界面字体与等宽字体，以及进程页的显示。
+Esta página reúne los ajustes de idioma, formato, tema y visualización.
 
-本分组的设置项如下：
+## Ajustes disponibles
 
-| 设置项 | 取值 | 作用 |
+| Ajuste | Valores | Función |
 | --- | --- | --- |
-| 界面语言 | 跟随系统（默认）或十一种界面语言之一 | 界面显示的语言 |
-| 主题 | 跟随系统（默认）、浅色、深色 | 窗口与托盘卡片、面板的深浅色 |
-| 导航栏位置 | 顶部（默认）、侧边 | 页面导航栏的位置 |
-| 界面缩放 | 80%–150%，默认 100% | 文字、图标和控件的整体大小 |
-| 字体大小 | 11–20 px，默认 13 px | 基础字号，标题和辅助文字按比例变化 |
-| 界面字体 | 默认（Segoe UI Variable）或已安装的字体 | 全部界面文字的字体 |
-| 等宽字体 | 默认（Cascadia Mono）或已安装的等宽字体 | 路径、命令行、网络地址与端口的字体 |
-| 进程概况带 | 自动（默认）、始终显示、隐藏 | 进程页概况带的显示方式 |
-| 系统进程隐藏规则 | 始终显示与额外隐藏的名单 | 进程页与连接页共用的隐藏规则 |
-| 按用户分组进程 | 自动（默认）、始终分组、不分组 | 进程列表是否按用户分组 |
-| 指针悬停时暂停排序 | 开启（默认）、关闭 | 指针停在进程列表上时保持行位置 |
-| 结束进程前确认 | 开启（默认）、关闭 | 结束进程或进程树前是否询问 |
-| 资源泄漏提示 | 开启（默认）、关闭 | 在进程页标出可能泄漏句柄或进程的程序 |
+| Idioma | Español nuevo, sistema u otro idioma | Idioma de la interfaz |
+| Tema | Sistema, claro u oscuro | Apariencia de ventana y paneles |
+| Navegación | Superior o lateral | Posición de las páginas |
+| Escala | 80–150%, predeterminado 100% | Tamaño de texto, iconos y controles |
+| Tamaño de letra | 11–20 px, predeterminado 13 px | Tamaño base del texto |
+| Fuentes | Interfaz y monoespaciada | Fuente de textos y datos técnicos |
+| Resumen | Automático, visible u oculto | Banda de la página de procesos |
+| Reglas de procesos | Mostrar u ocultar procesos | Filtros para procesos y conexiones |
+| Agrupación | Automática, siempre o nunca | Agrupación por usuario |
+| Ordenación | Pausa al señalar, activada o no | Mantiene las filas bajo el puntero |
+| Confirmación | Activada o desactivada | Confirmación al finalizar procesos |
+| Fugas de recursos | Avisos activados o desactivados | Señala procesos que acumulan recursos |
 
-## 界面语言
+## Idioma de la interfaz
 
-界面支持简体中文、繁体中文、英文、西班牙文、德文、日文、韩文、法文、俄文、土耳其文和巴西葡萄牙文，选项始终显示各语言的原生名称。切换后立即生效，托盘的卡片、面板与菜单、窗口标题和错误提示也随之切换。
+La interfaz está disponible en catorce idiomas, incluido el español.
 
-选择**跟随系统**时，按以下顺序确定界面语言：
+Cada idioma aparece con su nombre propio. El cambio se aplica a la ventana, la bandeja y los mensajes.
 
-1. Windows 显示语言
-2. 用户首选语言列表中已支持的语言
-3. 英文
+Al elegir **Seguir al sistema**, se usa primero el idioma de Windows. Después se prueban los idiomas preferidos. El inglés es la opción de reserva.
 
-同一语言的地区变体共用译文，例如墨西哥西班牙文、加拿大法文。中文显示语言按脚本和地区选择，显式脚本优先于地区：
+Las configuraciones nuevas usan español. Las preferencias ya guardadas se respetan.
 
-- 繁体脚本，或中国台湾、中国香港、中国澳门地区，使用繁体中文。
-- 简体脚本，或其他中文地区，使用简体中文。
+Las variantes regionales comparten traducción. Por ejemplo, el español de México usa la traducción española.
 
-特权服务和提权维护助手使用 Windows 显示语言。安装程序和卸载程序也提供上述十一种语言。Windows 文件选择框、管理员授权框，以及其他应用提供的进程名称、服务描述，保持各自的来源语言。
+Para el chino, el sistema de escritura explícito tiene prioridad sobre la región.
 
-## 区域格式
+- El chino tradicional se usa en Taiwán, Hong Kong y Macao.
+- El chino simplificado se usa en las demás regiones.
 
-数字与完整日期采用 Windows 区域格式，时区采用系统设置，均独立于界面语言。运行中修改数字区域格式后，重新启动 Argus 生效。
+El servicio privilegiado y sus asistentes usan el idioma de Windows. Los cuadros del sistema conservan su propio idioma.
 
-历史曲线的紧凑日期标签随界面语言显示，时间轴使用 24 小时制。跨夏令时切换时，刻度按各时刻的本地时间排列；选中或悬停时显示 UTC 偏移，可区分回拨时重复出现的时刻。
+## Formato regional
 
-## 主题与窗口背景
+Los números y las fechas completas siguen el formato regional de Windows.
 
-**主题**默认跟随 Windows **个性化 → 颜色**中的应用模式，首次启动引导的第一步中也可选择。手动选择**浅色**或**深色**会固定窗口内容、标题栏与背景的主题，托盘的悬停卡片与快捷面板也随之切换。托盘菜单、系统对话框和安装程序使用 Windows 主题。
+La zona horaria sigue el sistema y no depende del idioma de la interfaz.
 
-Windows 11 22H2 及以上默认保留云母背景；Windows 11 21H2 和 Windows 10 自动使用实色背景。
+El nuevo formato numérico se aplica al reiniciar NineArgus.
 
-曲线在实体屏上的亮度与截图有差异时，可从托盘退出 Argus，再使用 `argus.exe --opaque-window` 启动。此模式使用实色窗口背景，保留曲线配色和动画设置。
+Las gráficas usan fechas traducidas y un eje de 24 horas.
 
-## 导航栏位置
+El desplazamiento UTC distingue horas repetidas al atrasar el reloj.
 
-**导航栏位置**可选**顶部**或**侧边**，首次启动引导中也可选择。设置保存在本机，重启后保留。
+## Tema y fondo de ventana
 
-- **顶部**：导航栏以标签形式排列在标题栏下方。切换页面时，新页面按标签的先后从右侧或左侧滑入。
-- **侧边**：导航栏位于窗口左侧，新页面从下方或上方滑入。默认仅显示图标，单击左上角的 ☰ 按钮可展开显示页面名称；展开后可拖动右边缘调整宽度，双击恢复默认。
+**Tema** sigue el modo de las aplicaciones de Windows por defecto.
 
-## 界面缩放与字体大小
+También se puede elegir en el primer paso de la configuración inicial.
 
-**界面缩放**调整文字、图标和控件的整体大小，**字体大小**设定基础字号，标题和辅助文字按比例变化。两项独立设置，可组合使用，立即生效并自动保存，也可分别恢复默认值。
+**Claro** y **Oscuro** fijan el contenido, la barra de título y el fondo.
 
-数值的调整方式如下：
+Las tarjetas de bandeja y el panel rápido también cambian de tema.
 
-- 输入数值后按 Enter。
-- 按 ↑ 或 ↓ 键逐步调整。
-- 指针悬停时，输入框右侧显示上下箭头。单击步进一次，按住可连续调整，松开后生效。
+Los menús del sistema y el instalador siguen el tema de Windows.
 
-输入框支持区域小数符、点号和全角数字；输入时保留输入法组字，确认后检查数值。
+Windows 11 22H2 y posteriores conservan el fondo Mica.
 
-## 界面字体与等宽字体
+Windows 11 21H2 y Windows 10 usan un fondo sólido.
 
-**界面字体**用于全部界面文字，包括概况带与性能页的大号数字和悬停提示；**等宽字体**用于路径、命令行、网络地址与端口。单击卡片上的字体名称打开选择对话框：
+El modo `argus.exe --opaque-window` fuerza un fondo sólido. Se mantienen los colores y las animaciones de las gráficas.
 
-- 列表列出本机已安装的字体，以界面语言中的名称显示；搜索框同时匹配字体的英文名称与本地化名称。第一项**默认**恢复主题字体。
-- 等宽字体的列表仅含等宽字体。符号字体与不含拉丁字母的字体不在列表中。
-- 右侧以所选字体显示示例文字，并说明需要注意之处：字体缺少界面语言的字符、数字宽度不一（读数变化时左右晃动）或并非等宽字体。窗口较窄时，示例排在列表下方。
-- 在搜索框中按 ↑、↓、Page Up 或 Page Down 移动选择，按 Enter 或单击**应用**生效；双击列表项直接应用。搜索结果不含当前选择时，自动选中第一个匹配项。
-- 每次打开对话框都重新读取已安装的字体，运行中新安装的字体无需重新启动即可选用。
+## Posición de navegación
 
-所选字体缺少的字符依次改用主题的其他界面字体，再按界面语言改用日文、韩文、繁体中文或简体中文字体显示。列宽、页面栏的排列等按新字体重新测量。卡片上的**恢复默认**改回主题字体。
+El ajuste se guarda y se conserva al reiniciar.
 
-保存的字体在本机找不到（已卸载，或设置来自其他电脑）、为符号字体或不含拉丁字母时，Argus 改用主题字体，卡片上以红字说明原因；设置保持不变，安装该字体后重新启动 Argus 即恢复使用。字体按英文名称保存，切换界面语言不影响已保存的设置。
+- **Superior**: las páginas se muestran como pestañas bajo el título.
+- **Lateral**: los iconos aparecen a la izquierda de la ventana.
 
-任务栏监控在任务栏上单独绘制，不随界面字体变化，其字体在组件页单独设置，见[任务栏监控的字体](../resident-mode.md#任务栏监控的字体)。
+El botón ☰ despliega los nombres de las páginas. El borde permite ajustar el ancho; un doble clic lo restaura.
 
-## 进程页的显示
+## Escala y tamaño de letra
 
-以下设置调整进程页的显示，其中系统进程隐藏规则也用于连接页：
+**Escala de interfaz** ajusta el texto, los iconos y los controles.
 
-- **进程概况带**：自动模式预留概况带和虚拟 10 行进程的固定高度预算，仅在窗口空间不足时收起；实际行数与折叠、筛选状态不影响判定。切换遵循界面动画设置。
-- **系统进程隐藏规则**：编辑进程页与连接页共用的始终显示、额外隐藏名单。两页的页面栏各自提供图标开关，默认关闭。规则的匹配见[隐藏系统进程](../processes.md#隐藏系统进程)，连接的归属见[隐藏无所属进程的记录](../connections.md#隐藏无所属进程的记录)。
-- **按用户分组进程**：自动模式仅在多个用户同时登录时分组，含已断开连接但未注销的会话；只有一个用户登录时列表保持不分组。分组的归属与组内行为见[按用户分组](../processes.md#按用户分组)。
-- **指针悬停时暂停排序**：指针停在进程列表上时行位置保持不变，读数照常刷新，移出列表后重新排序。关闭后列表随读数实时排序；右键菜单或确认框打开时仍保持行位置。显示方式见[排序暂停](../processes.md#排序暂停)。
-- **结束进程前确认**：关闭后，从右键菜单、详细信息面板、快捷键或任务栏监控的读数卡片结束进程或进程树时不再询问，立即执行。默认开启；开启时也可按 Shift+Delete 单次跳过确认。
-- **资源泄漏提示**：在进程页标出可能泄漏句柄或进程的程序，判断依据与显示方式见[资源泄漏提示](../processes.md#资源泄漏提示)。关闭后不再显示任何标记；忽略过的程序可在此一并恢复。
+**Tamaño de letra** modifica la base tipográfica y el tamaño proporcional de títulos.
+
+Ambos ajustes son independientes y se guardan automáticamente.
+
+Los valores se pueden escribir o cambiar con ↑ y ↓. Las flechas del campo permiten repetir el cambio al mantenerlas pulsadas.
+
+El campo admite el separador decimal regional, el punto y dígitos de ancho completo.
+
+## Fuentes de interfaz y monoespaciada
+
+**Fuente de interfaz** se aplica a los textos y números de la ventana.
+
+**Fuente monoespaciada** se usa en rutas, comandos, direcciones y puertos.
+
+### Selección y vista previa
+
+El selector lista las fuentes instaladas. La búsqueda admite nombres en inglés y localizados.
+
+La lista monoespaciada excluye fuentes de símbolos y fuentes sin caracteres latinos.
+
+La vista previa indica si faltan caracteres o si los números tienen anchuras distintas.
+
+Se puede usar el teclado para elegir y aplicar una fuente.
+
+Las fuentes instaladas mientras NineArgus se ejecuta aparecen al abrir de nuevo el selector.
+
+### Compatibilidad
+
+Los caracteres ausentes usan fuentes alternativas. Las medidas de columnas se recalculan.
+
+Si una fuente guardada no existe, se usa la fuente del tema y se conserva la preferencia.
+
+El monitor de la barra de tareas tiene una fuente propia en la página de componentes.
+Consulte [Fuente del monitor de la barra de tareas](../resident-mode.md#任务栏监控的字体).
+
+<a id="interface-font-and-monospaced-font"></a>
+<a id="界面字体与等宽字体"></a>
+
+## Visualización de procesos
+
+Las reglas de procesos también se aplican a la página de conexiones.
+
+- **Banda de resumen**: el modo automático la oculta si falta espacio.
+- **Reglas del sistema**: las listas se comparten entre procesos y conexiones.
+- **Agrupación**: el modo automático agrupa varias sesiones de usuario.
+- **Pausa de ordenación**: mantiene las filas bajo el puntero y sigue actualizando datos.
+- **Confirmación**: pregunta antes de finalizar un proceso o su árbol.
+- **Avisos de fugas**: señala aplicaciones que podrían acumular recursos.
+
+Más detalles: [ocultar procesos del sistema](../processes.md#隐藏系统进程), [agrupar por usuario](../processes.md#按用户分组), [pausar la ordenación](../processes.md#排序暂停) y [avisos de fugas](../processes.md#资源泄漏提示).
+
+<a id="interface-scale-and-font-size"></a>
+<a id="界面缩放与字体大小"></a>

@@ -170,7 +170,14 @@ pub fn init_updates(identifier: &str, settings_unread: bool) -> (Updates, bool) 
         .as_str()
         .unwrap_or_default()
         .is_empty();
-    let disabled = disabled_reason(cfg!(debug_assertions), key_empty, settings_unread);
+    let enabled = argus_app::config::manifest()["updater"]["enabled"]
+        .as_bool()
+        .unwrap_or(true);
+    let disabled = if !enabled {
+        Some(tr!("updater.disabled"))
+    } else {
+        disabled_reason(cfg!(debug_assertions), key_empty, settings_unread)
+    };
     let status = UpdateStatus {
         state: if disabled.is_some() {
             UpdatePhase::Disabled

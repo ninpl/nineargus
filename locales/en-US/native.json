@@ -95,7 +95,8 @@
     "noDataFolder": "Couldn't find the folder for downloaded updates",
     "saveFailed": "Couldn't save the downloaded update: {error}",
     "keptChanged": "The downloaded update was changed or removed; it will be downloaded again.",
-    "cancelled": "Administrator permission was declined; the update wasn't installed."
+    "cancelled": "Administrator permission was declined; the update wasn't installed.",
+    "disabled": "The built-in updater is disabled in this personal build."
   },
   "core": {
     "connections": {

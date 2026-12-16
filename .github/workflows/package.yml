@@ -1,7 +1,7 @@
 # Manual unsigned package builds for real-machine testing without publishing a
 # release or attaching an untrusted test-signing certificate. The nightly
 # workflow calls it for both architectures.
-name: Package
+name: Compilar paquetes de prueba
 
 on:
   workflow_dispatch:
@@ -38,7 +38,8 @@ env:
 
 jobs:
   package:
-    name: Build and smoke-test (${{ matrix.arch }})
+    name: Compilar y comprobar (${{ matrix.arch }})
+    if: github.repository == 'Ray-lea/Argus'
     strategy:
       fail-fast: false
       matrix:

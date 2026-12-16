@@ -1,47 +1,75 @@
-# 快捷键
+# Atajos de teclado
 
-本页说明设置页**快捷键**分组的内容：显示或隐藏 Argus 的全局快捷键，以及完整的快捷键说明。全局快捷键背后的实测与取舍见[全局快捷键](../../design/hotkey.md)。
+Esta página explica los atajos globales y la ayuda completa de atajos.
 
-## 全局快捷键
+Consulte las decisiones de diseño en [Atajo global](../../design/hotkey.md).
 
-显示或隐藏 Argus 的全局快捷键默认为 Ctrl+Alt+Esc，在大多数程序中都能使用。
+## Atajo global
 
-- 右侧的开关可停用快捷键。停用时保留当前组合，重新开启即恢复。
-- **恢复默认**可改回 Ctrl+Alt+Esc。
-- 组合已被其他程序占用时，卡片下方显示原因和**重试**按钮。占用的程序退出后，再次显示 Argus 窗口时也会自动重试。
+El atajo para mostrar u ocultar NineArgus es Ctrl+Alt+Esc por defecto.
 
-更改组合的步骤：
+Funciona en la mayoría de los programas.
 
-1. 单击**更改**。录制区显示当前组合。
-2. 按住修饰键，再按下并松开主键。组合随即保存并启用。
+### Activar y cambiar
 
-录制期间，按 Esc 或单击**取消**结束录制，单独按 Backspace 停用快捷键。切换或隐藏窗口、连续 15 秒无输入时，录制结束并保留原设置。
+- El interruptor desactiva el atajo y conserva la combinación. Al reactivarlo, vuelve a registrarse.
+- **Restaurar valores predeterminados** recupera Ctrl+Alt+Esc.
+- Si otra aplicación ocupa la combinación, se muestra el motivo y **Reintentar**.
 
-## 组合键的规则
+Al cerrar la aplicación conflictiva, el registro también se reintenta al mostrar NineArgus.
 
-组合须包含 Ctrl、Alt 或 Win 之一和一个普通键。F13–F24 可以单独使用，Shift+F1–F9 和 Shift+F11 需确认后才保存。
+Para cambiar la combinación:
 
-以下是 Windows 全局快捷键的规则：
+1. Seleccione **Cambiar**. El campo muestra el atajo actual.
+2. Mantenga pulsadas las teclas modificadoras y pulse y suelte la tecla principal.
 
-- 修饰键不区分左右，左 Ctrl 与右 Ctrl 等效。
-- 仅由修饰键组成的组合不能使用，例如左 Ctrl+右 Ctrl+左 Alt。
-- 只能有一个普通键，两个普通键不能组合，例如小键盘的 + 和 -。
-- 须先按住修饰键，再按普通键。
+### Grabar una combinación
 
-修饰键按 Ctrl、Alt、Shift、Win 匹配，左右两侧视为同一个键。CapsLock、NumLock 和 ScrollLock 属于锁定键。
+Durante la grabación, Esc o **Cancelar** detiene la captura.
 
-## 冲突提示与键盘布局
+Pulsar solo Retroceso desactiva el atajo. Cambiar u ocultar la ventana también termina la grabación.
 
-录制时的冲突提示与按键映射如下：
+Tras 15 segundos sin pulsaciones, termina la captura y se conserva la combinación anterior.
 
-- 系统保留组合和 Ctrl+C、Ctrl+V 等常用编辑键会在录制时提示冲突，部分常用组合会在保存前要求确认。
-- Ctrl+Shift+Esc 的设置入口在**设置 → 权限 → 替换系统任务管理器**。
-- 带 Ctrl 的 Pause 会被 Windows 识别为 Break，应选择其他主键。
-- 主键和可打印键名按当前 Windows 键盘布局映射，支持西里尔字母及 AZERTY、QWERTZ、日文布局中的符号键。更换界面语言保持已保存的组合。
-- AltGr 字符输入与 Ctrl+Alt 组合可能共享 Windows 映射，可选择 Ctrl+Shift 等组合减少冲突。
+## Reglas de combinación
 
-## 快捷键说明
+La combinación debe incluir Ctrl, Alt o Win y una tecla normal.
 
-**快捷键说明**中的**查看快捷键**打开完整的按键说明，包含当前配置的全局快捷键、页面切换、临时暂停、进程操作与历史曲线操作。
+F13–F24 se pueden usar sin modificadores. Mayús+F1–F9 y Mayús+F11 requieren confirmación antes de guardarse.
 
-展开**列表获得焦点时**等分组时，弹窗向下伸展，上边缘保持不动；超出窗口可容纳的高度后，在弹窗内滚动。按 Esc 可关闭弹窗，关闭后焦点回到打开按钮。
+Las reglas de atajos globales de Windows son:
+
+- Las teclas modificadoras izquierda y derecha se consideran equivalentes.
+- No se permite una combinación formada solo por modificadores, como Ctrl izquierdo + Ctrl derecho + Alt izquierdo.
+- Solo se admite una tecla normal. Por ejemplo, no se puede combinar + y − del teclado numérico.
+- Primero se mantienen pulsadas las teclas modificadoras y después se pulsa la tecla normal.
+
+El orden de coincidencia es Ctrl, Alt, Mayús y Win. Los modificadores a ambos lados son equivalentes.
+
+Bloq Mayús, Bloq Num y Bloq Despl son teclas de bloqueo.
+
+<a id="组合键的规则"></a>
+
+## Conflictos y distribución del teclado
+
+La grabación avisa de conflictos y muestra las teclas según estas reglas:
+
+- Las combinaciones reservadas por Windows y atajos de edición, como Ctrl+C y Ctrl+V, se marcan como conflicto.
+- Algunas combinaciones requieren confirmación antes de guardarse.
+- Ctrl+Mayús+Esc se configura en **Configuración → Permisos → Sustituir el Administrador de tareas**.
+- Ctrl+Pausa se interpreta como Break en Windows. Elija otra tecla principal.
+- Los nombres y mapas de teclas siguen la distribución activa de Windows.
+- Se admiten letras cirílicas y teclas de símbolo de diseños AZERTY, QWERTZ y japonés.
+- Cambiar el idioma de la interfaz no modifica las combinaciones guardadas.
+- Algunos caracteres AltGr comparten asignación con Ctrl+Alt. Ctrl+Mayús puede reducir conflictos.
+
+## Ayuda de atajos
+
+**Ver atajos** abre la lista completa. Incluye la combinación global configurada y los atajos de páginas, procesos e historial.
+
+Al desplegar grupos como **Con la lista enfocada**, el cuadro crece hacia abajo y conserva su borde superior.
+
+Si supera el espacio disponible, el cuadro se desplaza internamente. Esc lo cierra y devuelve el foco al botón que lo abrió.
+
+<a id="快捷键说明"></a>
+<a id="全局快捷键"></a>
