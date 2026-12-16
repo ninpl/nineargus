@@ -33,8 +33,7 @@ pub const DEFAULT_HOTKEY: &str = "Ctrl+Alt+Escape";
 pub const BACKGROUND_INTERVALS: [u64; 6] = [500, 1000, 2000, 5000, 10_000, 30_000];
 pub const DEFAULT_BACKGROUND_INTERVAL: u64 = 5000;
 
-/// Idioma de la interfaz. Las etiquetas guardadas siguen siendo compatibles;
-/// una etiqueta desconocida conserva el comportamiento de seguir al sistema.
+/// Interface language. Saved tags remain compatible; an unknown tag keeps following the system.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(from = "String", into = "String")]
 pub enum Language {
@@ -49,11 +48,16 @@ impl Default for Language {
 }
 
 impl Language {
-    pub fn resolve(self) -> Locale {
+    pub fn resolver_locale(self) -> Locale {
         match self {
             Language::System => Locale::system(),
             Language::Locale(locale) => locale,
         }
+    }
+
+    #[deprecated(note = "Usa resolver_locale en su lugar")]
+    pub fn resolve(self) -> Locale {
+        self.resolver_locale()
     }
 }
 

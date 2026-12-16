@@ -778,7 +778,7 @@ pub fn set_language(
     apply_catalog: impl FnOnce(Locale),
 ) -> Unsaved {
     let unsaved = store.change(move |s| s.language = language);
-    apply_catalog(language.resolve());
+    apply_catalog(language.resolver_locale());
     shell.apply_language();
     unsaved
 }
